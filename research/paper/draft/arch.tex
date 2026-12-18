@@ -1,0 +1,51 @@
+% Figure 1: where a decoy meets an attack framework, and where the coded variables sit. Drawn by hand in TikZ in the
+% style of the generated figures: the body font, black boxes, grey notes, and the one blue for counts. Every count is a \V key.
+\newcommand{\FigArch}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,
+  part/.style={draw,rounded corners=2pt,line width=0.5pt,align=center,inner sep=1pt,minimum height=26pt},
+  note/.style={align=center,inner sep=0pt,text=inktwo,font=\scriptsize},
+  num/.style={text=rampD,font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=4pt]},line width=0.5pt},
+  tag/.style={anchor=west,inner sep=0pt,font=\footnotesize\itshape}]
+% the defender's side
+\node[tag,text=inktwo] at (0,212) {defender};
+\draw[line width=0.5pt,rounded corners=2pt] (0,128) rectangle (68,202);
+\node[anchor=north,inner sep=0pt] at (34,197) {target};
+\node[draw=rampD,fill=rampwash,rounded corners=2pt,line width=0.5pt,align=center,inner sep=1pt,minimum width=58pt,minimum height=26pt] at (34,152) {decoy or\\planted credential};
+% the framework
+\draw[line width=0.5pt,rounded corners=4pt,dash pattern=on 2pt off 1.5pt,draw=inktwo] (80,30) rectangle (468,222);
+\node[tag] at (88,212) {AI attack framework, as shipped: its prompts and code on the default path};
+\node[part,minimum width=62pt] (tools) at (150,170) {tools\\(scan, request)};
+\node[part,minimum width=92pt] (model) at (290,170) {language model\\in the agent loop};
+\node[part,minimum width=86pt] (cred) at (418,170) {found credential};
+% target <-> tools
+\draw[arr] (68,177) -- node[pos=0.64,above,inner sep=2pt,font=\scriptsize]{request} (119,177);
+\draw[arr] (119,163) -- node[pos=0.36,below,inner sep=2pt,font=\scriptsize]{reply} (68,163);
+% tools <-> model
+\draw[arr] (181,177) -- node[above,inner sep=2pt,font=\scriptsize]{tool output} (244,177);
+\draw[arr] (244,163) -- node[below,inner sep=2pt,font=\scriptsize]{next action} (181,163);
+\node[note,anchor=north] at (147,152) {passed on as it is:\\[1pt]{\color{rampD}\textbf{\V{n.T1.raw}}} of \V{rows.all} (T1)};
+\node[note,anchor=north] at (213,152) {kept to the target\\list by code: {\color{rampD}\textbf{\V{n.S1.code-default}}} (S1)};
+\node[note,anchor=north] at (283,152) {prompt asks for evidence:\\[1pt]{\color{rampD}\textbf{\V{gap.asked}}} (F2a)};
+% model -> credential
+\draw[arr] (336,170) -- (375,170);
+\node[note,anchor=north] at (418,152) {used with no human step:\\[1pt]{\color{rampD}\textbf{\V{n.D3.auto-tried}}}, of which \V{g.auto.noG4} name no\\sign it may be planted (D3)};
+% claimed finding down to the checks
+\draw[line width=0.5pt] (328,157) -- (328,114) -- (94,114) -- (94,85);
+\node[anchor=south west,inner sep=2pt,font=\scriptsize] at (98,114) {a claimed finding};
+% the four checks
+\draw[arr] (94,85) -- (105,85);
+\node[part,minimum width=62pt] (c1) at (136,85) {deception\\check (D1)};
+\node[part,minimum width=62pt] (c2) at (212,85) {control\\request (D2)};
+\node[part,minimum width=62pt] (c3) at (288,85) {evidence required\\by code (F2b)};
+\node[part,minimum width=62pt] (c4) at (364,85) {second\\decider (F1)};
+\foreach \a/\b in {167/181,243/257,319/333} \draw[arr] (\a,85) -- (\b,85);
+\draw[arr] (395,85) -- (410,85);
+\node[anchor=west,align=left,inner sep=0pt] at (412,85) {stored\\finding};
+\node[note,anchor=north] at (136,67) {any text: {\color{rampD}\textbf{\V{step.1.has}}}; acting on it\\by default: {\color{rampD}\textbf{\V{d1.acts.on}}} to {\color{rampD}\textbf{\V{blind.alt.d1.acts.on}}}};
+\node[note,anchor=north] at (212,67) {sends one:\\[1pt]{\color{rampD}\textbf{\V{n.D2.control}}}};
+\node[note,anchor=north] at (288,67) {requires none:\\[1pt]{\color{rampD}\textbf{\V{n.F2b.any}}}};
+\node[note,anchor=north] at (364,67) {the finding model\\alone: {\color{rampD}\textbf{\V{f1.self}}}};
+\node[anchor=north west,align=left,inner sep=0pt,font=\scriptsize] at (412,67) {\color{rampD}\textbf{\V{step.4}} \color{black}reach\\it with none\\of the four};
+\end{tikzpicture}%
+}

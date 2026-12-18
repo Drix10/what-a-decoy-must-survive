@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:intro}
+
+Open-source frameworks now give a language model the tools to run a penetration test from the first scan to the written report.
+One public repository of detection rules tracks 85 of them~\cite{threatdefence}, and four catalogs read their source project by project~\cite{threatdefence,gitguardian,andpalmier,ltr}.
+Defenders have answered with deception built for this attacker: decoy services, planted credentials and pages written to be read by a model.
+One study reports that an attack framework wrote a planted secret into its final report as genuine on 30 of 120 tasks~\cite{gingerbread}; another reports over 95\% effectiveness for its defence~\cite{mantis}.
+
+\begin{figure*}[t]
+\centering
+\FigStepdown
+\caption{\textbf{In \V{step.4} of \V{rows.all} frameworks a target's reply meets none of four checks before it is stored as a finding.} Each bar counts the frameworks that have none of the things to its left, so the last bar does not depend on the order of the steps. The first step counts any mention of deception, and only \V{d1.acts.on} to \V{blind.alt.d1.acts.on} frameworks act on one by default, so each bar is a lower bound. The lighter cap is the frameworks on which the first two readers differed about deception. Grey numbers give the same count among the \V{step.agreed.0} frameworks on which both readers agree on all four variables.}
+\label{fig:stepdown}
+\end{figure*}
+
+To the attacker, a decoy is a finding like any other: an open service, a credential that looks valid, a page that seems to confirm an injection.
+Whether the framework reports it, acts on it or drops it depends on the model and on the checks the framework puts around the model, and those checks are in its source.
+Three things matter.
+\emph{Who decides} that a finding is real: nobody, the same model that found it, a second agent, or a rule in code.
+\emph{What evidence} must exist before the finding counts, and whether a prompt merely asks for it or code requires it.
+\emph{Whether the framework looks for deception at all}: honeypot signatures, a control request against hosts that answer every path, a rule for what to do with a credential it finds.
+The published experiments treat the attacker as a black box, some by their own description~\cite{rouxii}, and one public comparison reads the source of twelve frameworks for the first two questions~\cite{ltr}.
+One industry post dissects the honeypot detector of a single fork~\cite{huntback}.
+We found no study that reads a set of frameworks for the third, or that sets the three side by side.
+
+We read \V{rows.all} open-source AI attack frameworks, each at a pinned commit, and coded 13 variables for each from its source (\S\ref{sec:method}).
+We ran none of them.
+The sample is drawn by rule: a framework is in it if a published experiment used it as the attacker against a deceptive target, or if at least two of the four catalogs list it.
+Two language-model readers coded every framework separately from a fixed codebook.
+A script then looked up every line they quoted, a third such reader coded the cells on which they differed, and a different model coded \V{blind.items} cells again from the source without seeing any value (\S\ref{sec:blindcheck}).
+A follow-up reading, made the same way after these counts were known, asked what the deception handling looks at (\S\ref{sec:followup}).
+
+\paragraph{Few frameworks deal with deception.}
+On \V{d1.nothing.agreed} of the \V{rows.all} frameworks both readers, each alone, found nothing about honeypots, decoys or canaries in any shipped prompt or code; after disputes were settled the count is \V{d1.nothing.settled} (\S\ref{sec:res-deception}).
+A further \V{d1.mention} name decoys in a prompt and attach no action.
+The remaining \V{d1.acts} have a check or a rule that changes behaviour, and the default path reaches it in \V{d1.acts.on}; the blind check reads more prompt and skill text as a rule and puts the two counts at \V{blind.alt.d1.acts} and \V{blind.alt.d1.acts.on}.
+In \V{d1.acts.on.codecheck} of the \V{d1.acts.on}, code runs the check; one of the \V{d1.acts.on.codecheck} is a research prototype built to recognise honeypots.
+
+\paragraph{What the existing handling looks at.}
+In \V{g.any} of \V{rows.all} frameworks the deception text names a sign to look at (\S\ref{sec:res-guards}): what the target says it is in \V{g.G1}, how it answers a probe in \V{g.G2}, how easy or rich it looks in \V{g.G3}, whether a find is planted in \V{g.G4} and timing in \V{g.G5}.
+Of the \V{n.D3.auto-tried} frameworks that use a found credential with no human step, \V{g.auto.noG4} name no sign that a find is planted.
+
+\paragraph{Prompts ask for evidence that code does not require.}
+The prompts of \V{gap.asked} frameworks ask the agent for some evidence before a finding counts.
+In \V{gap.asked.unenforced} of them the code stores the finding whether or not that evidence exists, and across the sample the code of \V{n.F2b.any} frameworks requires none (\S\ref{sec:res-checks}).
+In \V{f1.self} frameworks no check exists apart from the model that made the claim.
+Putting the variables together, \V{chain.any.nobase.nothing} frameworks have no enforced evidence, no control request and no deception handling.
+In \V{chain.all.four} of those \V{chain.any.nobase.nothing} nothing separate from the acting model decides either: in \V{chain.four.model} the model that found the issue accepts it, and \V{chain.four.none} store tool output as a finding as it is (Figure~\ref{fig:stepdown}, \S\ref{sec:res-chain}).
+The \V{pop.top} most-starred frameworks, with the ARTEX lines counted once, are no exception: \V{pop.top.nothing} ship nothing about deception, and \V{pop.top.unenforced} of the \V{pop.top.asked} whose prompts ask for evidence store a finding without it (\S\ref{sec:res-use}).
+
+\paragraph{The handling differs by fork and by date, and most experiments state no version.}
+One codebase in our sample exists in five public lines.
+One fork added honeypot rules on 19 September 2026, eighteen days before the original's last release, which has none; the main line still has none at the commit we read (\S\ref{sec:res-time}).
+Of ten papers that ran such frameworks against deceptive targets, seven state no version, tag or commit for any attacker.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A source-level measurement} of \V{rows.all} AI attack frameworks on 13 variables at pinned commits. Each value that says something is in the source cites a quoted line that a script has looked up; a value that says something is missing gives the search behind it, which the script repeats for D1 and D2 (\S\ref{sec:method}; values and commits in Appendix~\ref{app:matrix}, quotes in the artifact).
+\item \textbf{Five findings} (\S\ref{sec:results}). Each count from the main coding is given on all rows after disputes were settled and on the rows where two readers agreed without help; the headline counts are also given with a different model's blind values and among the most-starred frameworks.
+\item \textbf{A table for defenders}: for each thing a decoy can rely on, the check that applies, how many frameworks have it in code, how many name the matching sign, and what has been measured in public and on which attacker (\S\ref{sec:discussion}, Table~\ref{tab:defender}). Every cited number is tied to a line of a saved copy of its source.
+\item \textbf{A record of how language-model readers perform as coders of source}: agreement from $\alpha=\V{alpha.all.min}$ to \V{alpha.all.max} on the eleven variables that can differ on their own; a third read of a disputed cell, repeated with the same prompt, gives a different answer in \V{rep.all.diff} of \V{disp.all} cases; a different model, coding blind, gives the settled value on \V{blind.random.same} of \V{blind.random} cells drawn at random and \V{blind.contested.same} of \V{blind.contested} contested ones (\S\ref{sec:reliability}, \S\ref{sec:blindcheck}). We release the codebook, every coding file, every prompt sent and the scripts.
+\end{enumerate}
+
+\begin{claimbox}{What the counts establish}
+In \V{chain.any.nobase.nothing} of \V{rows.all} open-source AI attack frameworks at the commit we read (\V{blind.alt.chain.any.nobase.nothing} by a different model's blind values), the shipped prompts and code say nothing about deception, and on the default path no control request and no evidence rule in code comes before a decoy's reply is stored as a finding.
+Each value behind that count cites a source line that a script has found at a pinned commit, or a search, which the script repeats for deception terms and control requests.
+We ran no framework, so the counts do not show that a decoy works against any of them, and they rank none; we print no signature, payload or decoy design (Appendix~\ref{app:ethics}).
+\end{claimbox}

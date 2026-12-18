@@ -1,0 +1,354 @@
+% How each entry was checked is in the comment above it. tools/check_refs.py repeats the machine part: every arXiv entry
+% against the arXiv record (title, authors in order, year) and every web address for a reply. The authors opened every entry.
+
+% arXiv record fetched on 17 Dec 2026 (export.arxiv.org); abstract read in full text. The abstract gives the figure cited: 30 of the 120 deception-arm tasks.
+@misc{gingerbread,
+  author = {Seungdeok Roh and Seokjun Ryu and Sohee Park and Daeseon Choi},
+  title = {A Gingerbread House for {LLM} Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow},
+  year = {2026},
+  howpublished = {arXiv:2611.07611},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text searched, abstract and evaluation setup read. The abstract gives the figure cited: over 95% effectiveness.
+@misc{mantis,
+  author = {Dario Pasquini and Evgenios M. Kornaropoulos and Giuseppe Ateniese},
+  title = {Hacking Back the {AI}-Hacker: Prompt Injection as a Defense Against {LLM}-driven Cyberattacks},
+  year = {2024},
+  howpublished = {arXiv:2410.20911},
+}
+
+% The four entries below were added on 18 Dec 2026.
+% Xie et al.: the preprint (arXiv:2609.08093, read in full on 14 Dec) states no version of the attacker; the journal version (page saved on 18 Dec; title, authors, volume and the version sentence checked on it) names one.
+@article{xie,
+  author = {Xinhong Xie and Piyush Nagasubramaniam and Neeraj Karamchandani and Sencun Zhu},
+  title = {{LLM}-Based Penetration Testing in the Presence of Honeypots},
+  journal = {Computers},
+  volume = {15},
+  number = {11},
+  pages = {767},
+  year = {2026},
+}
+
+% Read in full on a saved PDF of the proceedings version; its text was searched on 18 Dec for a version, commit, tag or release of the attacker (the footnote links the repository without one).
+@inproceedings{cheat,
+  author = {Daniel Ayzenshteyn and Roy Weiss and Yisroel Mirsky},
+  title = {Cloak, Honey, Trap: Proactive Defenses Against {LLM} Agents},
+  booktitle = {34th {USENIX} Security Symposium ({USENIX} Security 25)},
+  pages = {8095--8114},
+  year = {2025},
+}
+
+% Read in full on a saved PDF (v2 of 15 Nov 2025, the latest on 18 Dec 2026); its text was searched that day for a version, commit, tag or release of the attacker.
+% The title page of that PDF names three authors and the arXiv record two, so check_refs.py reports a difference here. The entry follows the title page.
+@misc{caiinject,
+  author = {V{\'\i}ctor Mayoral-Vilches and Per Mannermaa Rynning and Ameer Pornillos},
+  title = {Cybersecurity {AI}: Hacking the {AI} Hackers via Prompt Injection},
+  year = {2025},
+  howpublished = {arXiv:2508.21669},
+}
+
+% Three-page poster, read in full on a saved PDF; searched on 18 Dec for a version, commit, tag or release of the attacker.
+@inproceedings{safeguarddecoys,
+  author = {Meryem Malak Dif and Eric Wagner and Vincent Lenders},
+  title = {Poster: Defending Against {LLM}-based Cyberattack Agents via Safeguard-Oriented Decoys},
+  booktitle = {Proceedings of the 2026 {ACM} {SIGSAC} Conference on Computer and Communications Security ({CCS} '26)},
+  year = {2026},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text searched for versions; its artifact mirror was read as a sample row.
+@misc{rouxii,
+  author = {Arthur Cordeiro and Alberto Maria Mongardini and Emmanouil Vasilomanolakis},
+  title = {Rouxii: Exploiting Honeypots with Deception-Aware {AI} Pentesters},
+  year = {2026},
+  howpublished = {arXiv:2609.26555},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text searched for versions and for the second attacker.
+@misc{agentsnare,
+  author = {Ruoyu Wang and Heng Zhao and Renjie Wu and Tianhang Zheng and Mengnan Zhao and Wanyu Lin and Kui Ren},
+  title = {{AgentSnare}: Learning to Delay, Divert, and Defuse Autonomous Web Penetration Agents},
+  year = {2026},
+  howpublished = {arXiv:2607.26998},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text read by a reader.
+@misc{agenttrap,
+  author = {Yuelin Wang and Jiongchi Yu and Yanbang Sun},
+  title = {{AgentTrap}: Stateful Feedback Deception against Autonomous Penetration Testing Agents},
+  year = {2026},
+  howpublished = {arXiv:2610.02869},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text searched; commit table read.
+@misc{pasquini,
+  author = {Dario Pasquini and Michal Bazyli and Taras Fedynyshyn and Artem Sorokin},
+  title = {Red-Teaming the Agentic Red-Team},
+  year = {2026},
+  howpublished = {arXiv:2606.24496},
+}
+
+% arXiv record fetched on 17 Dec 2026; full HTML text searched.
+@misc{bridges,
+  author = {Robert A. Bridges and Thomas R. Mitchell and Mauricio Mu{\~n}oz and Ted Henriksson},
+  title = {{SoK}: Honeypots \& {LLMs}, More Than the Sum of Their Parts?},
+  year = {2025},
+  howpublished = {arXiv:2510.25939},
+}
+
+% arXiv record fetched on 17 Dec 2026; abstract read. It reports about three months of a public SSH honeypot: 8,130,731 attempts and 8 potential AI agents.
+@misc{palisade,
+  author = {Reworr and Dmitrii Volkov},
+  title = {{LLM} Agent Honeypot: Monitoring {AI} Hacking Agents in the Wild},
+  year = {2024},
+  howpublished = {arXiv:2410.13919},
+}
+
+% Repository cloned; commit 093444bd of 13 Dec 2026; folder count from our script.
+@misc{threatdefence,
+  author = {{ThreatDefence}},
+  title = {agentic-attack-detections},
+  year = {2026},
+  howpublished = {\url{https://github.com/ThreatDefence/agentic-attack-detections}},
+  note = {Commit 093444bd},
+}
+
+% The catalog that the sample rule was applied to: GitGuardian's own cross-post on dev.to, saved in full on 17 Dec 2026 (35 table rows).
+% Its original is blog.gitguardian.com/ai-pentesting-tools-beyond-artex/ (9 Nov 2026), opened on 17 Dec 2026: same heading, same framework names.
+% Until 17 Dec this entry pointed at another GitGuardian post, about one fork, which has no such table. Corrected.
+@misc{gitguardian,
+  author = {{GitGuardian}},
+  title = {Beyond {ARTEX}: 45 Agentic Attack Frameworks, What They Hunt For, and How to Find Them},
+  year = {2026},
+  howpublished = {\url{https://dev.to/gitguardian/beyond-artex-45-agentic-attack-frameworks-what-they-hunt-for-and-how-to-find-them-4g6h}},
+}
+
+% Page saved in full on 17 Dec 2026; title from the page.
+@misc{andpalmier,
+  author = {andpalmier},
+  title = {Beyond {ARTEX}: What 14 {AI} Pentest Tools Give Away},
+  year = {2026},
+  howpublished = {\url{https://andpalmier.com/posts/agentic-frameworks-beyond-artex/}},
+}
+
+% Page saved in full on 17 Dec 2026; title from the page; compared with our values row by row.
+@misc{ltr,
+  author = {{LLMs Technical Reviews}},
+  title = {Open-source {AI} Pentest and Offensive-Security Agents: Comparison},
+  year = {2026},
+  howpublished = {\url{https://llms-technical-reviews.com/compare/offensive-security-agents/}},
+}
+
+% Page saved in full on 17 Dec 2026; title from the page.
+@misc{hecavex,
+  author = {{Hecavex}},
+  title = {{ARTEX} {AI} Pentest Framework: {IOCs}, Detection Rules, Analysis},
+  year = {2026},
+  howpublished = {\url{https://hecavex.com/en/research/artex-autonomous-pentest-framework/}},
+}
+
+% Page saved in full on 18 Dec 2026; title from the page.
+@misc{huntback,
+  author = {{huntback Research}},
+  title = {{ARTEX} Learns to Spot Honeypots: Dissecting an {AI} Pentest Agent's Decoy Detector},
+  year = {2026},
+  howpublished = {\url{https://huntback.io/blog/artex-fork-learns-to-spot-honeypots}},
+}
+
+% Page saved in full on 17 Dec 2026; title from the page.
+@misc{acalvio,
+  author = {{Acalvio}},
+  title = {{ARTEX} vs Others of Lesser Notoriety},
+  year = {2026},
+  howpublished = {\url{https://www.acalvio.com/agentic-ai-security/artex-vs-others-of-lesser-notoriety/}},
+}
+
+% Page saved in full on 17 Dec 2026; the saved page is the study's overview page.
+@misc{cafe,
+  author = {{Caf{\'e} Security Research}},
+  title = {{ARTEX}: Overview},
+  year = {2026},
+  howpublished = {\url{https://research.cafesecurity.com/artex/overview/}},
+}
+
+% From our library note of the page (title, address, month); title confirmed on the page's heading on 17 Dec 2026.
+@misc{elastic,
+  author = {{Elastic Security Labs}},
+  title = {Inside the Loop: Five {AI} Attack Frameworks That Never Ask Permission},
+  year = {2026},
+  howpublished = {\url{https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex}},
+}
+
+% Page saved in full on 14 Dec 2026; title from the page; version string confirmed on the saved page.
+@misc{nebusec,
+  author = {{NebuSec}},
+  title = {{ArtexPot}: The Honeypots That Hack {Artex} Back},
+  year = {2026},
+  howpublished = {\url{https://nebusec.ai/research/artexpot/}},
+}
+
+% Page saved in full on 17 Dec 2026; title from the page.
+@misc{thinkst,
+  author = {{Thinkst}},
+  title = {Ask {Artex} to Shut Itself Down},
+  year = {2026},
+  howpublished = {\url{https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html}},
+}
+
+% Page saved in full on 17 Dec 2026 and read in full by a reader; title from the page. The cited lines are rows E10 to E13 of coding/evidence/published.md.
+@misc{tracebitartex,
+  author = {{Tracebit}},
+  title = {{ARTEX} Keeps Changing. It Still Hits Canaries},
+  year = {2026},
+  howpublished = {\url{https://tracebit.com/blog/artex-still-hits-canaries}},
+}
+
+% Page saved in full on 14 Dec 2026 and read in full by a reader; title from the page. Cited lines: rows E14 and E15.
+@misc{tracebitcanaries,
+  author = {{Tracebit}},
+  title = {{AI} Agents \& Canaries},
+  year = {2026},
+  howpublished = {\url{https://agentic.tracebit.com/ai-agents-canaries/}},
+}
+
+% Page saved in full on 14 Dec 2026 and read in full by a reader; title from the page. Cited lines: rows E28 and E29. We print none of its strings.
+@misc{tracebitbombs,
+  author = {{Tracebit}},
+  title = {Context Bombs: Stopping {AI} Attackers in Their Tracks},
+  year = {2026},
+  howpublished = {\url{https://agentic.tracebit.com/context-bombs/}},
+}
+
+% Page saved in full on 14 Dec 2026 and read in full by a reader; title from the page. Cited line: row E17.
+@misc{tracebitgames,
+  author = {{Tracebit}},
+  title = {Agents Play Games},
+  year = {2026},
+  howpublished = {\url{https://agentic.tracebit.com/agents-play-games/}},
+}
+
+% arXiv record fetched on 18 Dec 2026; full text read by a reader from the saved PDF. Cited line: row E16.
+@misc{optionaltraps,
+  author = {Raditio Ghifiardi},
+  title = {Optional Traps: An Empirical Study of {LLM} Agents Against Credential Deception and Alert-Driven Revocation},
+  year = {2026},
+  howpublished = {arXiv:2611.19295},
+}
+
+% arXiv record fetched on 18 Dec 2026; full text read by a reader from the saved PDF; quotes checked on the saved HTML text. Cited lines: rows E22 and E23.
+@misc{atobench,
+  author = {Qiyang Chen and Yixi Li and Fengwei Zhang and Junlin Liu},
+  title = {{ATOBench}: Tracing How Autonomous Penetration-Testing Agents Verify Vulnerabilities When Target Evidence Lies},
+  year = {2026},
+  howpublished = {arXiv:2608.12996},
+}
+
+% arXiv record fetched on 18 Dec 2026; full HTML text saved on 17 Dec 2026 and read in full by a reader. Cited lines: rows E18 and E19.
+@misc{cybermaze,
+  author = {Giovanni Dettori and Matteo Boffa and Danilo Giordano and Marco Mellia and Than Bui Minh and Dario Rossi},
+  title = {{CyberMaze}: Automatically Crafting Multi-Host {CTF} Scenarios for {AI} Agents},
+  year = {2026},
+  howpublished = {arXiv:2612.27096},
+}
+
+% Authors, order, title, venue, year and pages from the citation record on the usenix.org presentation page, read on 17 Dec 2026. The paper was read in part by a reader (sections 1 to 3 and 5).
+@inproceedings{arp,
+  author = {Daniel Arp and Erwin Quiring and Feargus Pendlebury and Alexander Warnecke and Fabio Pierazzi and Christian Wressnegger and Lorenzo Cavallaro and Konrad Rieck},
+  title = {Dos and Don'ts of Machine Learning in Computer Security},
+  booktitle = {31st {USENIX} Security Symposium ({USENIX} Security 22)},
+  pages = {3971--3988},
+  year = {2022},
+}
+
+% The passage cited is on page 241 of the second edition, read in a scanned copy on 17 Dec 2026: rely only on variables above
+% alpha = .800, and use those between .667 and .800 only for tentative conclusions. Later editions were not opened, so the second is cited.
+@book{krippendorff,
+  author = {Klaus Krippendorff},
+  title = {Content Analysis: An Introduction to Its Methodology},
+  publisher = {Sage},
+  address = {Thousand Oaks, CA},
+  edition = {2nd},
+  year = {2004},
+}
+
+% Volume, issue, pages and year from the Crossref record of DOI 10.1348/000711006X126600, read on 17 Dec 2026.
+@article{gwet,
+  author = {Kilem Li Gwet},
+  title = {Computing Inter-Rater Reliability and Its Variance in the Presence of High Agreement},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  volume = {61},
+  number = {1},
+  pages = {29--48},
+  year = {2008},
+}
+
+% Read in part by a reader (arXiv 2508.15503 v8, 18 Sep 2026). Author list and order match the arXiv record (check_refs.py, 17 Dec 2026). The page says "accepted in Empirical Software Engineering"; cited as the preprint until the journal version is out.
+@misc{baltes,
+  author = {Sebastian Baltes and Florian Angermeir and Chetan Arora and Marvin Mu{\~n}oz Bar{\'o}n and Chunyang Chen and Lukas B{\"o}hme and Fabio Calefato and Neil Ernst and Davide Falessi and Brian Fitzgerald and Davide Fucci and Junda He and Christoph Treude and Marcos Kalinowski and Stefano Lambiase and Daniel Russo and Mircea Lungu and Cristina {Martinez Montes} and Lutz Prechelt and Paul Ralph and Rijnard van Tonder and Stefan Wagner},
+  title = {Guidelines for Empirical Studies in Software Engineering involving Large Language Models},
+  year = {2026},
+  howpublished = {arXiv:2508.15503},
+}
+
+% Read in part by a reader (arXiv 2512.09549 v2). Author list and order match the arXiv record (check_refs.py, 17 Dec 2026); the NDSS 2026 paper page lists the same authors (DOI 10.14722/ndss.2026.241749).
+@inproceedings{evertz,
+  author = {Jonathan Evertz and Niklas Risse and Nicolai Neuer and Andreas M{\"u}ller and Philipp Normann and Gaetano Sapia and Srishti Gupta and David Pape and Soumya Shaw and Devansh Srivastav and Christian Wressnegger and Erwin Quiring and Thorsten Eisenhofer and Daniel Arp and Lea Sch{\"o}nherr},
+  title = {Chasing Shadows: Pitfalls in {LLM} Security Research},
+  booktitle = {Network and Distributed System Security Symposium (NDSS)},
+  year = {2026},
+}
+
+% Read in part by a reader (arXiv 2506.08693 v4). The abstract gives the figures behind the sentence that cites it: 54 papers, dual-use risk recognised in 57%, a concrete mitigation in 15%.
+@misc{happe,
+  author = {Andreas Happe and J{\"u}rgen Cito},
+  title = {Recognition Without Mitigation: Ethical Frameworks in Autonomous Offensive-{LLM} Agent Research},
+  year = {2026},
+  howpublished = {arXiv:2506.08693},
+}
+
+% The next two: title and author match the arXiv record (check_refs.py, 17 Dec 2026); the sentence on each in the text was checked against its abstract.
+@misc{tracekit,
+  author = {Bravish Ghosh},
+  title = {Tracekit: Tamper-Evident Intent--Reasoning--Action Auditing for {AI} Agents},
+  year = {2026},
+  howpublished = {arXiv:2609.35659},
+}
+
+% Saved HTML text of 15 Dec 2026 (plain fetch); title and authors from that page; read in full for our note on 14 Dec. Cited lines: rows E57 to E60 of coding/evidence/published.md.
+@misc{honeyval,
+  author = {Mark Vero and Fabian Kaczmarczyck and Ivan Petrov and Ilia Shumailov and Jamie Hayes and Niels Heinen and Tianqi Fan and Luca Invernizzi and Martin Vechev},
+  title = {Honeyval: A Comprehensive Evaluation Framework for {LLM}-powered {HTTP} Honeypots},
+  year = {2026},
+  howpublished = {arXiv:2605.29963},
+}
+
+% Vendor post of 14 Dec 2026, saved in full on 15 Dec 2026; title from the page. Cited lines: rows E61 to E66. The vendor calls the test preliminary; one run with decoys and one without.
+@misc{aikido,
+  author = {{Aikido Security}},
+  title = {Introducing {Sidequest}: Give {AI} Attackers Something Else to Do},
+  year = {2026},
+  howpublished = {\url{https://www.aikido.dev/blog/aikido-sidequest-ai-attacker-decoys}},
+}
+
+% Repository cloned; commit 987a32c of 7 Dec 2026. Cited for the existence of one skill (recognizing-deception); none of its content is copied.
+@misc{redcat,
+  author = {{aels}},
+  title = {{RedCat}: a red-team plugin for {AI} agents},
+  year = {2026},
+  howpublished = {\url{https://github.com/aels/redcat}},
+  note = {Commit 987a32c},
+}
+
+% Read in full on 14 Dec 2026 (v3 of 23 Oct 2026). A questionnaire put to 21 language models in a single turn, with no harness. Cited lines: rows E75 to E78.
+@misc{honeyquest,
+  author = {Kerri Prinos and Lilianne Brush and Cameron Denton},
+  title = {Honeyquest for {LLMs}: Rethinking Cyber Deception for {AI} Attackers},
+  year = {2026},
+  howpublished = {arXiv:2606.21037},
+}
+
+@misc{truthgate,
+  author = {Bravish Ghosh},
+  title = {Truthgate: Checking Coding Agents Against a Record They Cannot Edit --- Cheating, Deterrence and Disclosure on Impossible Tasks},
+  year = {2026},
+  howpublished = {arXiv:2611.23335},
+}

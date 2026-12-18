@@ -1,0 +1,93 @@
+% One source, two builds: the named one (the default) and the anonymous one for a double-blind submission.
+% Uncomment \anontrue below for the anonymous build; it removes the authors, their affiliations and the artifact address.
+% Every number written as \V{...} comes from gen/numbers.tex, which numbers.py writes from the adjudicated coding files.
+\pdfoutput=1 % arXiv reads this line to choose pdfLaTeX
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\PassOptionsToPackage{hyphens}{url} % lets long web addresses in the references break at hyphens
+\usepackage{usenix-2020-09}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tcolorbox} % the boxed claim in the introduction and the boxed findings
+
+\input{gen/numbers}
+\input{gen/figures}
+\input{arch}
+\newif\ifanon
+%\anontrue
+\newcommand{\val}[1]{\texttt{#1}}
+\makeatletter\@beginparpenalty=10000\makeatother % a quoted excerpt or a list stays with the sentence that introduces it
+% A column that must end before a heading comes out short. The space under a float takes that slack (same natural size as the
+% template's, more stretch), so the gaps between paragraphs stay even.
+\setlength{\textfloatsep}{20pt plus 18pt minus 4pt}
+\setlength{\dbltextfloatsep}{20pt plus 18pt minus 4pt}
+% A caption above a table otherwise sits on the table's top rule.
+\AtBeginEnvironment{table}{\setlength{\belowcaptionskip}{4pt}}\AtBeginEnvironment{table*}{\setlength{\belowcaptionskip}{4pt}}
+% A page that holds only floats starts them at the top; LaTeX would centre them on the page.
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@dblfptop}{0pt}\makeatother
+% Both boxes use the figures' one blue, and a dark rule that survives a greyscale print.
+\newtcolorbox{claimbox}[1]{colback=rampwash!45, colframe=rampD, coltitle=white, fonttitle=\bfseries\small, fontupper=\small, title={#1},
+  boxrule=0.5pt, arc=1.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, toptitle=1.5pt, bottomtitle=1.5pt, before skip=7pt plus 3pt minus 1pt, after skip=7pt plus 3pt minus 1pt}
+\newcommand{\finding}[2]{\begin{tcolorbox}[colback=rampwash!45, colframe=rampD, boxrule=0pt, leftrule=2.5pt, arc=0pt, outer arc=0pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt, fontupper=\small, before skip=7pt plus 3pt minus 1pt, after skip=7pt plus 3pt minus 1pt]\textbf{Finding #1.} #2\end{tcolorbox}}
+
+\begin{document}
+
+\title{\Large \bf What a Decoy Must Survive: Deception Handling and Finding Checks\\ in Open-Source AI Attack Frameworks}
+\date{}
+% The named title block: the names, affiliations and addresses the authors chose to print.
+\ifanon
+\author{{\rm Anonymous submission}}
+\else
+\author{{\rm Drishtant Ghosh}\\ Dayananda Sagar University\\ {\normalsize\tt ggdrishtant@gmail.com} \and {\rm Bravish Ghosh}\\ Cygnux Labs\\ {\normalsize\tt research@cygnuxlabs.com}}
+\fi
+% Figure 1 sits under the title, across both columns. A figure* cannot land on the first page of a two-column paper, so it is set inside the title block.
+\makeatletter
+\let\titleonly\@maketitle
+\def\@maketitle{\titleonly
+% The address of the code sits in the blank foot of the title block, in a box of no height, so the page below does not move.
+\ifanon
+\else
+  \dimen@=\prevdepth\nointerlineskip\vbox to 0pt{\vss\hbox to\textwidth{\hfil\normalsize Code (MIT) and data (CC BY 4.0): \url{https://github.com/Drix10/what-a-decoy-must-survive}\hfil}\vskip 22pt}\prevdepth=\dimen@
+\fi
+  \noindent\begin{minipage}{\textwidth}\centering
+  \FigArch\par\vspace{4pt}
+  \def\@captype{figure}%
+  \caption{\textbf{Where a decoy meets an attack framework, and where the variables we coded sit.} The framework sends requests through its tools and passes the target's replies to its model; a finding that the model claims is stored after whatever checks the framework's prompts and code put in its way. Under each part, how many of the \V{rows.all} frameworks have it; Figure~\ref{fig:stepdown} counts those with none of the four checks. We read this source at a pinned commit for each framework, coded 13 variables (\V{cells.all} values) with two readers, a quote check, a third reader and a blind check (Figure~\ref{fig:method}), and ran none of the frameworks.}
+  \label{fig:arch}
+  \end{minipage}\par\vspace{8pt}}
+\makeatother
+\maketitle
+
+\begin{abstract}
+Defenders now plant decoys against attack agents driven by language models, and published tests report that the decoys slow or mislead those agents.
+What a decoy's reply must pass before an attack framework stores it as a finding is written in the framework's source.
+We read the source of \V{rows.all} open-source AI attack frameworks at pinned commits and coded 13 variables for each: who decides that a finding is real, what evidence the code requires, and whether the framework deals with honeypots, decoys or canaries at all.
+Two language-model readers coded each framework separately, a script confirmed every quoted source line, a third reader settled disputes, and a different model coded \V{blind.items} cells again without seeing any value.
+Between \V{d1.nothing.agreed} and \V{d1.nothing.settled} of the \V{rows.all} frameworks ship nothing about deception, and only \V{d1.acts.on} to \V{blind.alt.d1.acts.on} have a check or a reaction that runs with default settings.
+Of the \V{n.D3.auto-tried} that use a found credential with no human step, the use on which a planted credential raises its alarm, \V{g.auto.noG4} name no sign that a find could be planted.
+The prompts of \V{gap.asked} ask the agent for evidence before it reports a finding, and the code of \V{gap.asked.unenforced} of these stores the finding without it.
+In \V{blind.alt.chain.any.nobase.nothing} to \V{chain.any.nobase.nothing} frameworks nothing written stands between a decoy's reply and a stored finding: no deception handling, no control request and no evidence rule in code.
+The \V{pop.top} most-starred frameworks are no exception: \V{pop.top.nothing} ship nothing about deception, and \V{pop.top.unenforced} of the \V{pop.top.asked} whose prompts ask for evidence store a finding without it.
+Within one codebase the handling differs by fork and by month, and seven of ten papers that ran such frameworks against deceptive targets state no version of the attacker.
+\end{abstract}
+
+\input{sec-intro}
+\input{sec-scope}
+\input{sec-method}
+\input{sec-results}
+\input{sec-discussion}
+
+% The reference list is set one size smaller, as in the older USENIX templates, which keeps the paper at 20 pages.
+{\small
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\appendix
+\raggedbottom % the last page is short; do not stretch it
+\input{sec-appendix}
+
+\end{document}

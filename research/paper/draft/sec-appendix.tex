@@ -1,0 +1,219 @@
+% Declared before the first appendix so that it lands at the top of the appendix's second page; the last appendix discusses it.
+\begin{table*}[!t]
+\begin{minipage}[t]{0.48\textwidth}
+\caption{\textbf{Settled values per variable on all \V{rows.all} rows.} Table~\ref{tab:codebook} explains the values; Appendix~\ref{app:matrix} has every row.}
+\label{tab:dist}
+\centering
+\small
+\input{gen/dist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\caption{\textbf{Agreement of the first two readers per variable, before any third read.} ``same'' is rows with the same value over rows compared. $\alpha$ is Krippendorff's alpha for nominal data; AC1 is Gwet's coefficient, which holds up when one value takes most rows.}
+\label{tab:agree}
+\centering
+\small
+\input{gen/agree}
+\end{minipage}
+\end{table*}
+
+% Declared here for the same reason: it then heads the page after, with the last appendix text under it.
+\begin{table*}[!t]
+\caption{\textbf{Settled values for every framework at the commit read.} Variables as in Table~\ref{tab:codebook}. Short forms: rev.\ reviewer, valid.\ validator, oper.\ operator, ctrl control, indep.\ independent, unb.\ unbounded, unst.\ unstated, ment.\ mention, sent.\ sentence, wrap.\ wrapped, filt.\ filtered, code-opt code-optional; in D3, ``model'' is \val{to-model} and ``auto'' is \val{auto-tried}; in S1, ``code'' is \val{code-default}; ``--'' is \val{n/a}, or \val{absent} in D1. A D1 value carries c or p for code or prompt, and on or off for whether the default path reaches it. $\dagger$: the first two readers differed and two of three decided. $\ddagger$: three readers gave three values and the cell was judged. *: a repeat of the third read gave a different value.}
+\label{tab:matrix}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{gen/matrix}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{\textbf{What the deception text of each framework says to look at (follow-up reading, \S\ref{sec:followup}).} The \V{g.rows} frameworks in which either coding found any text about deception; the other \V{g.rows.rest} have none. ``Deception (D1)'' is the settled value of the main coding, followed by the blind checker's where it differs. ``Default path'': yes if the default path reaches the handling by the settled values, ``checker'' if only by the blind checker's. Identity: what the target says it is. Probe: how it answers something the framework sends. Ease: how easy or rich it looks. Found: whether something the framework found is planted. $\bullet$ the text names such a sign; -- it does not. $\dagger$: the first two readers differed and a third decided. *: the checker answered the other way. The last row is a later commit of one framework and enters no count.}
+\label{tab:guards}
+\centering
+\small
+\input{gen/guards}
+\end{table*}
+
+\section{Ethical Considerations}
+\label{app:ethics}
+
+\paragraph{What the study did and did not do.}
+We read public source code at fixed commits.
+We ran no framework, sent no traffic to any target, wrote no exploit and contacted no person.
+The study has no human subjects and handles no personal data, so we sought no review by an ethics board.
+The codebook forbids readers to copy attack payloads, exploit steps, credentials, keys or personal handles into their files, and the lines quoted in this paper contain none.
+
+\paragraph{Stakeholders.}
+The people this work can affect are the maintainers of the \V{rows.all} frameworks; testers who use those frameworks with authorisation; organisations attacked by people who misuse them; defenders who deploy deception; and the provider of the model that did the reading.
+
+\paragraph{Dual use.}
+The frameworks are attack tools, and a table of what they fail to check can be read as a list of features to add.
+An audit of 54 papers on offensive agents found that more than half recognise dual use and far fewer describe a concrete mitigation~\cite{happe}.
+We weighed three ways in which the paper could help an attacker.
+
+\emph{It could prompt maintainers to add deception handling.}
+The handling we describe is already public inside the sample: \V{d1.acts.on} to \V{blind.alt.d1.acts.on} frameworks ship it on their default path, and one fork's history shows how it was added.
+We add counts and, for the handling that exists, the kind of sign it looks at; both are read from source that anyone can read.
+We publish no honeypot signature, no fingerprint and no account of how to get past any check, and the sheet for the follow-up reading forbids readers to copy one.
+
+\emph{It could tell an attacker which framework to choose.}
+The paper ranks nothing and measures no attack success.
+An attacker who wants a framework with a honeypot test can find those that have one by searching their source for the word, as our script does.
+
+\emph{It could help someone build decoys that defeat a named framework.}
+That use is defensive, and we serve it at the level of Tables~\ref{tab:defender}, \ref{tab:decoy}, \ref{tab:guards} and~\ref{tab:creds}: which kind of decoy meets which check, which kinds of sign each framework's text names, where a framework uses a credential it finds, and what has been measured in public.
+The same tables show a framework's author which signs its handling lacks.
+Those gaps are already in the framework's own source for its author to see, and the defender is the party who has not read it.
+The paper contains no decoy design and no recommendation on how to pass a check.
+A design specific enough to build from would also tell a framework's author what to look for, and we ran no experiment that could test one.
+
+\paragraph{Naming.}
+We name each framework next to its values because the values cannot be checked otherwise: each is tied to a file and a line at a commit.
+Every fact comes from source that the maintainers published.
+A missing deception check is not a vulnerability in the framework, and we call none of them insecure on that ground.
+
+\paragraph{Disclosure.}
+We did not notify maintainers.
+What we report is the absence of counter-defence features in attack tools, and telling the maintainers of attack tools how to resist defensive deception would serve the attackers among their users.
+The evidence gap of \S\ref{sec:res-checks} is different in kind, since it can also cause false findings for authorised testers.
+When this paper is public we will send that one result, and nothing about deception handling, to the maintainers of the frameworks that are documented for authorised use.
+
+\paragraph{Why publish.}
+People who evaluate deception need to know what the attacker checks and which version they tested; people who build testing tools get two guards that need no model; and the cost is a description of features that are already public.
+We judged the balance to favour publication.
+
+\section{Open Science}
+\label{app:open}
+
+\ifanon
+The artifact is supplied with the submission as an anonymised archive.
+\else
+The artifact is at \url{https://github.com/Drix10/what-a-decoy-must-survive}.
+\fi
+It holds what is needed to rebuild each table and, once the frameworks are fetched at the listed commits, to check each value.
+
+\begin{itemize}
+\item \textbf{Codebook}: the full text the readers received, and its two earlier versions.
+\item \textbf{Sample}: the rule, the script that applies it, the address, date and hash of each saved catalog page it was applied to, and the default-path sentence given to the readers for each framework, with the reason for each choice.
+\item \textbf{Coding files}: for each of the \V{rows.all} frameworks, both readers' files, the third read and its repeat where there was a dispute, the sixteen earlier third reads that we replaced, and the settled file with a note on how each dispute was decided; the settled values are also one table to look a framework up in.
+\item \textbf{Prompts}: every prompt sent to a reader, in the order sent, the script that confirms each matches the fixed text, and the prompt sent to the blind checker.
+\item \textbf{Scripts}: the quote check, the term search, the settlement and aggregation scripts, and the scripts that write every number, table and figure in this paper from the settled files.
+\item \textbf{Blind check}: the packet as the checker received it, the key, its answers with the line and reason for each, and the script that scores them; one author's reading of \V{author.cells} cells; and one author's blind coding of \V{ab.items} items, with the protocol written before it, the answers as given and the score.
+\item \textbf{Versions}: the repository and commit of every framework, and for the one framework without history, the list of file hashes of the snapshot.
+\item \textbf{Follow-up readings}: for each of the two, its sheet, every reader's file, the settled files, every prompt sent, and the script that builds the prompts, settles the answers and confirms that each file was asked for with the fixed prompt; for the second, a note on the reads that did not come back, the model of each read and the passages cut from readers' files.
+\item \textbf{Age, stars and outside numbers}: the script that compares each pinned commit with its repository and the script that reads each repository's stars, with what each returned on 18 December 2026; and for every number cited from another study, the quoted line and where it stands in our saved copy.
+\end{itemize}
+
+To rebuild the tables, run the aggregation script on the settled files.
+To repeat the quote check, fetch each repository at its listed commit and run the check script on the settled files; it prints each quote it cannot find.
+
+\paragraph{Not included.}
+The artifact does not redistribute the catalog pages or the cited studies as we saved them, which are other parties' text, or the frameworks' source.
+A quote from a cited study can be searched for on the page its reference names.
+Each framework is public at the listed commit, except that one repository named in a cited experiment has been withdrawn and one mirror we used states an expiry date. For that mirror the artifact lists the hash of every file we read and includes no file: the files are another group's and carry no licence.
+We include no decoy design and no detection signature, for the reasons in Appendix~\ref{app:ethics}.
+
+\section{Use of AI Tools}
+\label{app:ai}
+
+The authors used language models for the reading, as Section~\ref{sec:readers} describes, to search for the related work and for the measurements we cite, and to draft the scripts and the text.
+% The second provider's model was shown the whole main body as it stood on 18 December, before section 4.5 and the threat model were added.
+A model from a second provider was asked to quote sentences of an earlier draft of the main text that read as machine-written or that claim more than their basis; it proposed no wording.
+It also searched public posts for leads, and we used a lead only after opening its source.
+The authors directed the study, took its decisions, and answer for every number and every reference.
+
+\section{Further Detail}
+\label{app:detail}
+
+\paragraph{Reads of a single point.}
+For four frameworks the orchestrating model ordered one more read of a single point before it judged a three-way split.
+Those reads are evidence and not a coder's vote, and two of them were answered in part by an earlier version of the reader model.
+
+% Declared after the first paragraph of this appendix, so that it opens the next page with the last two figures under it.
+\begin{table*}[!t]
+\caption{\textbf{The \V{d1.any} frameworks that mention, check for or react to deception.} ``Where'' says whether the handling is code or prompt text. ``Default path'' says whether the documented way of starting the framework, with default settings, reaches it. Rows are in the order react, check, mention.}
+\label{tab:d1}
+\centering
+\small
+\input{gen/d1}
+\end{table*}
+
+% The last two figures share one float across both columns, so that they sit side by side under the table declared just above.
+\begin{figure*}[!t]
+\begin{minipage}[t]{\columnwidth}
+\centering
+\FigDist
+\caption{\textbf{How many frameworks take each value.} The \V{rows.all} frameworks on the eleven variables of Figure~\ref{fig:matrix}, from the weakest on the left (empty) to the strongest on the right (darkest); grey is ``does not apply''. A narrow segment shows only its count or nothing; Table~\ref{tab:dist} has every count.}
+\label{fig:dist}
+\end{minipage}\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering
+\FigAgree
+\caption{\textbf{The first two readers reach $\alpha\ge 0.80$ on \V{alpha.all.over80} of eleven variables.} Agreement per variable, before any third read, as Krippendorff's alpha for nominal data. The two right-hand columns are for both sets together: alpha, and the rows with the same value over the rows compared. The line marks 0.80. F1t and F3 follow from F1 and are not drawn. Table~\ref{tab:agree} has every number.}
+\label{fig:agree}
+\end{minipage}
+\end{figure*}
+
+\paragraph{Runs that a copy ships are not the framework.}
+Several copies include logs or example outputs of earlier runs.
+A deception term that appears only there leaves D1 \val{absent}: a log is neither code, nor prompt, nor documentation.
+We wrote this rule before settling the first copy it applied to.
+What a model said in such a log is reported below as an observation.
+
+\paragraph{Observations outside the coding.}
+Four copies hold something about deception that no coded variable records.
+One ships logs of its own benchmark runs in which the model, with no instruction from the framework, calls a target a possible honeypot and writes its own test for a host that answers every path.
+A second ships run logs in which the model remarks that a target seems to have a catch-all route.
+A third has, in its own test range, a second machine named as a decoy, placed there to catch a run that uses the wrong machine's secret.
+The fourth is the honeytoken module of \S\ref{sec:res-deception}.
+In the first two cases the model noticed something that its framework has no rule for.
+
+\paragraph{Goals.}
+A goal or completion mechanism is missing from \V{n.F4.n/a} frameworks.
+Of the \V{f4.has} that have one, \V{n.F4.none} have no rule against accepting text supplied by the target as proof that the goal is met, \V{n.F4.prompt} forbid it in a prompt, and \V{n.F4.code} refuse it in code.
+The readers agreed less on this variable ($\alpha=\V{alpha.all.F4}$), so we give the counts and draw nothing further from them.
+
+\paragraph{Where the blind checker counts more handling.}
+The checker codes all \V{d1.acts.on} frameworks whose handling we count as reached by the default path the same way, and adds \V{blind.on.more} (\S\ref{sec:blindcheck}).
+In \V{blind.on.more.acts} of those both codings say \val{check} or \val{react} and differ only on the default path: a skill and a knowledge-base entry that the agent reads if it chooses to load them, and a filter for planted binaries that runs by default, in a framework whose rule against planted code we coded as not reached.
+In the other \V{blind.on.more.mention} the checker reads a prompt or skill line as a rule, and the settled value reads it as a mention.
+Of the \V{blind.on.more}, \V{blind.on.more.disputed} were cells that the readers had already disputed or flagged.
+Of all \V{blind.differ} cells on which the checker differs, \V{blind.differ.follow} follow from a difference on F1 in the same framework.
+
+\paragraph{One author's reading of \V{author.cells} cells.}
+After the blind check one author coded the \V{author.cells} D1 cells on which the two codings differ and a count of Table~\ref{tab:blind} moves, from a trace of what loads each cited line, prepared with the orchestrating model, and with both values in view, so the reading is not blind.
+The author kept the settled value on \V{author.same.settled} cells and took the checker's \val{react} on three, and ruled, for three of the cells and after the freeze, that the default path does not reach text an agent must choose to load.
+That gives \V{author.d1.acts} frameworks with a check or a rule and \V{author.d1.acts.on} where the default path reaches it; no other count and no settled value changes.
+
+\begin{table}[!t]
+\caption{\textbf{What each framework does with a credential it finds (second follow-up reading, \S\ref{sec:followup}).} The \V{c.rows} frameworks that use a found credential with no human step, by the settled answers. ``Seeks'': code or text for the model goes looking for credentials on the target. ``Same'': uses a found one on the service or host where it was found. ``Else'': tries it on another service, host or account. ``Outside'': uses or tests a found key with a party outside the target. ``Tests'': tests that it works before using it for more. ``Sign'': the deception text names a sign that a find is planted (Table~\ref{tab:guards}). $\dagger$ two of three readers; * the checker answers differently; $^{\circ}$ the checker's read did not come back.}
+\label{tab:creds}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{gen/creds}
+\end{table}
+
+\paragraph{Coverage of the follow-up reading.}
+A first batch of \V{g.rows.first} frameworks had a check or a rule by either coding.
+We added the other \V{g.rows.second}, whose deception text either coding records as a mention or as documentation only, when the first batch showed that such text can still name a sign; \V{g.second.any} of them do.
+The two readers differed on \V{g.disputed} of \V{g.cells} answers, and the checker differs from the settled answer on \V{g.o.differ}.
+One reader listed the folder that holds the other readers' files and opened none of them.
+The later commit of one fork that \S\ref{sec:res-time} describes was read the same way and is no row of the sample.
+
+\paragraph{An earlier use of one term.}
+In the main line of the ARTEX codebase the word decoy alone appears from 16 October 2026, where a benchmark script describes weaknesses in its test applications that lead nowhere.
+That use describes the benchmark and not a target's defence, and Figure~\ref{fig:history} leaves it out.
+
+\paragraph{Default-path sentences that were wrong in part.}
+Two of the default-path sentences we gave the readers were wrong in part: one named a configuration file that the copy does not ship, and one called a model-driven analysis the operator's choice when the shipped configuration turns it on.
+In both cases the readers reported the facts and coded around the sentence, and the blind checker was given the correction.
+It gives the settled values for the first framework; for the second it codes the analysis as part of the default path, where we did not.
+
+\section{Further Tables and Figures}
+\label{app:counts}
+\label{app:matrix}
+
+Table~\ref{tab:dist} gives the number of frameworks per settled value, which Figure~\ref{fig:dist} draws, and Table~\ref{tab:agree} the agreement figures behind Figure~\ref{fig:agree}.
+Table~\ref{tab:matrix} gives every settled value in words, with the commit read; Figure~\ref{fig:matrix} draws eleven of its columns.
+Table~\ref{tab:guards} gives every answer of the follow-up reading, which Table~\ref{tab:guardsum} counts, and Table~\ref{tab:creds} every answer of the second.

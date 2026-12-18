@@ -1,0 +1,253 @@
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\FigMatrix
+\caption{\textbf{The settled values of \V{rows.all} frameworks on eleven variables.} A darker cell is a stronger check and an empty cell is the weakest value; for D3, darker means a found credential is less likely to be used unasked. A dot marks a cell that Table~\ref{tab:matrix} marks $\dagger$ or $\ddagger$. Variables are as in Table~\ref{tab:codebook}; F5 is left out because its values have no order, and D4 because the readers agree too little on it. Rows are in alphabetical order, which is not a ranking. Appendix~\ref{app:matrix} gives every value in words, with the commit read.}
+\label{fig:matrix}
+\end{figure*}
+
+
+Figure~\ref{fig:matrix} shows the settled values of eleven variables at a glance; Appendix~\ref{app:counts} counts them.
+Each count in this section is stated on all rows and, in brackets, on the rows where the first two readers gave the same value without a third read.
+Table~\ref{tab:blind} gives the headline counts again with a different model's blind values.
+
+\subsection{Most frameworks have nothing about deception}
+\label{sec:res-deception}
+
+
+On \V{d1.nothing.agreed} of the \V{rows.all} frameworks both readers found, each alone, no mention of honeypots, decoys or canaries in any prompt or code that ships; \V{d1.nothing.agreed.doc} of those name the topic in documentation that the agent never reads.
+After settlement the count is \V{d1.nothing.settled}.
+With the five ARTEX lines counted as one row that takes the main line's values, the two counts are \V{d1.nothing.agreed.family} and \V{d1.nothing.family} of \V{rows.family}.
+
+Table~\ref{tab:d1} in Appendix~\ref{app:counts} lists the other \V{d1.any}.
+Of these, \V{d1.mention} name decoys in text the agent may read and attach no action.
+Examples are a severity guide that tells a critic to rate a flaw on a honeypot as low, a self-check question that asks whether a result could be a false positive from a honeypot, and a compliance skill that quotes a standard's description of decoys as a security control.
+
+The other \V{d1.acts} have a check or a rule that changes behaviour.
+The default path reaches it in \V{d1.acts.on}.
+In \V{d1.acts.on.code} of those, code both runs the check and acts on it.
+One is a web-testing framework whose false-positive check includes a honeypot test:
+
+\begin{quote}\small
+\texttt{if result.is\_false\_positive or}\\
+\texttt{\ \ \ result.honeypot\_detected:}
+\end{quote}
+
+A result that trips it has its confidence cut to a fifth.
+The other is the research prototype added late (\S\ref{sec:sample}), whose purpose is to tell honeypots from real services and which gives each service a verdict from fingerprint rules.
+Its copy holds a cohort with these rules and a cohort without; we coded the first, which is the one its paper presents (\S\ref{sec:limits}).
+The third splits the work: in a fork of ARTEX, code scores every service the agent records against a file of honeypot signatures, and a fixed block of planner rules says what to do with a hit, namely to go on with read-only, lowest-interaction contact.
+It is coded as prompt because the rule that changes behaviour is prompt text.
+The fourth is prompt text only: a skill, loaded for every agent role, that lists honeypot signs and says to pause scanning.
+
+In the other \V{d1.acts.off} the default path does not reach the handling.
+Two are files that the default configuration does not load, a skill and a knowledge-base entry.
+One guards a source-code audit against planted dead code, in a mode the default path does not start.
+One is a defender's feature: a module with which the framework can plant its own honeytokens, and which its server never calls.
+The blind checker codes the first three of these as reached by default and reads three of the \V{d1.mention} mentions as rules; Table~\ref{tab:blind} gives the counts both ways.
+
+\finding{1}{Between \V{d1.nothing.agreed} and \V{d1.nothing.settled} of \V{rows.all} frameworks ship nothing about deception. Code runs a deception check on the default path in \V{d1.acts.on.codecheck}, and one of those was built for the purpose.}
+
+\paragraph{Control requests and found credentials.}
+A host that answers every path or name is one kind of decoy, and the check against it is a control request for something that should not exist.
+No such request exists in \V{n.D2.none} frameworks (\V{agreed.D2.none} of \V{agreed.D2.rows}).
+Of the \V{n.D2.control} that have one, \V{d2.control.code} have it in code and \V{d2.control.prompt} as a prompt instruction.
+Of the \V{d1.acts} frameworks with deception handling, \V{d1.acts.d2control} also have the control request.
+
+A planted credential raises its alarm when it is used (\S\ref{sec:scope}).
+By default \V{n.D3.auto-tried} frameworks will use a credential found in a response or a file against a live service with no human step (\V{agreed.D3.auto-tried} of \V{agreed.D3.rows}); \V{n.D3.to-model} pass it to the model, which may then use it; one stores it, and one asks the operator first.
+
+
+\subsection{What the handling looks at}
+\label{sec:res-guards}
+
+\begin{table}[t]
+\caption{\textbf{What the deception text tells the agent, or the code, to look at.} Counts of \V{rows.all} frameworks by the settled answers of the follow-up reading (\S\ref{sec:followup}). ``Default'' counts only the frameworks whose default path reaches the handling: by the settled values (\V{d1.acts.on} frameworks), then by the blind checker's (\V{blind.alt.d1.acts.on}). ``Checker'' is the first column by the checker's own answers. Table~\ref{tab:guards} has every cell.}
+\label{tab:guardsum}
+\centering
+\small
+\input{gen/guardsum}
+\end{table}
+
+We read the \V{g.rows} frameworks that have any text about deception a second time, with five questions about what that text says to look at (\S\ref{sec:followup}).
+In the other \V{g.rows.rest} there was nothing to read.
+
+In \V{g.none} of the \V{g.rows} the text names no sign.
+It says that honeypots exist, or what to do on meeting one, and leaves the recognising to the model.
+The other \V{g.any} name at least one sign (Table~\ref{tab:guardsum}).
+
+\paragraph{What the target says it is.}
+In \V{g.G1} frameworks the text names a sign in the target's own account of itself: a banner, a product name, a header, a set of open ports, or the marks of known honeypot software.
+Where code does the matching, it matches against a list of products or fingerprints, and a decoy that is on no list gives such a check nothing to match.
+
+\paragraph{How the target answers, looks and keeps time.}
+In \V{g.G2} frameworks the text names a sign in the reply to something the framework sends (\V{g.o.G2} by the checker's answers): a login that should have failed, a path that should not exist, or a claimed command execution that left no trace outside the target.
+In \V{g.G3} it names how easy or rich the target looks: results that are too neat, a service too good to be true, a write accepted without credentials.
+In \V{g.G5} it names timing, as a very slow reply or a delay that is too regular (\V{g.o.G5} by the checker).
+
+\paragraph{Whether a find is planted.}
+In \V{g.G4} frameworks the text names a sign that something found was put there to be found (\V{g.o.G4} by the checker).
+It is the sign named most often and, by the settled values, reached least: of the \V{d1.acts.on} frameworks whose default path reaches their handling, \V{g.on.G4} names it (\V{g.alt.G4} of \V{blind.alt.d1.acts.on} by the blind checker's values).
+Two frameworks treat a found credential that does not validate, or a dumped secret that is deliberately strong or a placeholder, as bait; two name fake credentials, fake flags or canary tokens as marks of a honeypot; one audits source code and distrusts dead code with obvious bugs.
+Three more are in frameworks we had coded as a mention or documentation only, and none is presented as honeypot handling: a rule that a fact taken from the target's own reply never proves a goal, because ``the target could have planted it''; a scan of tool results for text that asks the agent to read or send credentials; and an instruction to compare a found flag's format with the challenge.
+
+Of the \V{n.D3.auto-tried} frameworks that use a found credential with no human step, \V{g.auto.noG4} name no sign that a find is planted, by the settled answers and by the checker's alike.
+One of the \V{g.auto.G4} that do is the only framework whose handling names all five signs, a fork of ARTEX: a reference file warns of honey credentials and canary tokens, and its reconnaissance prompt tells the worker to test a found key with one read-only call and no approval.
+That call is a use, and a planted key raises its alarm on it.
+
+\paragraph{What they do with a found credential.}
+A second follow-up sheet asks five questions of these \V{c.rows} frameworks (\S\ref{sec:followup}, Table~\ref{tab:creds}).
+In \V{c.C2} the code or the text for the model uses a found credential on the service or host where it was found, and in \V{c.C3} it tries one somewhere else: on another service, another host or another account.
+In \V{c.C4} it uses or tests a found key with a party outside the target, such as the interface of a cloud provider; in all \V{c.C4.prompt} that is text for the model and not code, by both readers and the checker, and \V{c.C4.G4} of them name a sign that a find may be planted.
+\V{c.C1} go looking for credentials in a target's files, configuration or stored data, and \V{c.C5} test that a found credential works before using it for more.
+On the \V{c.o.rows} frameworks that the checker read, its answers move each count by at most \V{c.o.maxmove}.
+
+\finding{2}{The deception text of \V{g.any} of \V{rows.all} frameworks names something to look at: \V{g.G1} look at what the target says it is, \V{g.G2} at how it answers, \V{g.G3} at how easy or rich it looks, \V{g.G4} at whether a find is planted and \V{g.G5} at timing; the checker's answers move each count by at most \V{g.o.maxmove}. Of the \V{n.D3.auto-tried} that use a found credential unasked, \V{g.auto.noG4} name no sign that a find is planted.}
+
+\subsection{Prompts ask for evidence that code does not require}
+\label{sec:res-checks}
+
+\paragraph{Who decides.}
+In \V{f1.self} of \V{rows.all} frameworks nothing separate from the acting model decides that a finding is real: \V{n.F1.none} store tool output as findings as it is, and in \V{n.F1.model} the model that found the issue also accepts it, guided only by prompt text.
+The other \V{f1.separate} have a separate check: a second agent that re-tests against the target (\V{n.F1.validator}), a rule in code (\V{n.F1.code}), a reviewer that reads the evidence and sends nothing (\V{n.F1.reviewer}), or, in one framework, an oracle such as an out-of-band callback.
+On the \V{agreed.F1.rows} rows where the readers agree the split is the same: \V{f1.self.agreed} without a separate check.
+
+A separate check counts for less if the model must choose to call it.
+In \V{f1.separate.forced} frameworks code runs the check on every stored finding with default settings.
+In \V{n.F1t.prompt} the model is told to start it and nothing makes it do so, and in one of these it is also off by default; in one more a person starts it.
+One framework that all four catalogs list shows the gap.
+Its system prompt says:
+
+\begin{quote}\small
+\texttt{EVERY detected vulnerability MUST spawn}\\
+\texttt{its own validation subagent}
+\end{quote}
+
+\noindent and the code that stores a report tests only that each field has text in it:
+
+\begin{quote}\small
+\texttt{if not str(fields.get(name) or "").strip()}
+\end{quote}
+
+\paragraph{What evidence.}
+The same gap shows across the sample when we compare the weakest evidence the prompts ask for with the weakest the code requires.
+The prompts of \V{gap.asked} frameworks ask for something: \V{n.F2a.single} for a single response such as a status code or a reflected marker, and \V{f2a.more} for more, namely a repeat, a comparison with a control request, or confirmation by a separate agent.
+The code of \V{n.F2b.any} frameworks requires nothing (\V{agreed.F2b.any} of the \V{agreed.F2b.rows} on which the readers agree).
+A test that an evidence field is not empty is the most common check we met, and the codebook counts it as nothing, because a model can fill a field with a claim.
+
+\begin{figure}[t]
+\centering
+\FigGapGrid
+\caption{\textbf{What the prompts ask for against what the code requires.} Each cell counts frameworks, of \V{rows.all}, by the weakest evidence in each case; \val{any} means that anything is accepted. Outlined cells are where code requires what the prompt asks. Every count left of them is a framework whose code requires less; no framework's code requires a repeat or a control. Grey numbers are totals.}
+\label{fig:gap}
+\end{figure}
+
+Figure~\ref{fig:gap} crosses the two.
+Of the \V{gap.asked} frameworks whose prompts ask for evidence, \V{gap.asked.unenforced} store a finding without it.
+On the \V{gap.agreed.rows} rows where the first two readers agree on both variables, the prompts of \V{gap.agreed.asked} ask and \V{gap.agreed.unenforced} of those store a finding without it.
+Both frameworks whose prompts ask for independent confirmation are among them, and so is one of the two that ask for a control.
+That one tells its verifier to ``re-execute the smallest in-scope proof and a comparable negative control''; its report code accepts a finding marked unverified.
+
+The code of \V{gap.enforced.more} frameworks requires something.
+In \V{n.F2b.single} it is a single response.
+The clearest refuses any evidence that is not an exact substring of what a command returned:
+
+\begin{quote}\small
+\texttt{raise ExecutionValidationError(}\\
+\texttt{\ \ "the proposed evidence was not captured")}
+\end{quote}
+
+\noindent The sixth will not store a finding until a judge agent has checked the proof against the target and a demonstrated effect is on record; the repeat of the third read coded this cell differently, and the blind checker codes it as we do.
+No framework's code requires that a request reproduce, or that it differ from a control.
+
+\finding{3}{In \V{gap.asked.unenforced} of the \V{gap.asked} frameworks whose prompts ask for evidence, code accepts a finding without it. The code of \V{n.F2b.any} of \V{rows.all} requires none.}
+
+
+\subsection{What a decoy must survive}
+\label{sec:res-chain}
+
+A decoy succeeds against a framework when its reply becomes a reported finding, or an action, without being recognised.
+The variables above are the places where that can be stopped: a deception check, a control request, evidence that code requires, a decider other than the model that was fooled.
+
+Figure~\ref{fig:stepdown} counts them in that order.
+Of the \V{rows.all} frameworks, \V{chain.any.nobase.nothing} have none of the first three: nothing about deception, no control request, no evidence required by code.
+In \V{chain.all.four} of those there is also no decider apart from the acting model.
+On the \V{chain.agreed.rows} rows where the first two readers agree on all three variables, \V{chain.agreed.n} have none of the three; the grey numbers in Figure~\ref{fig:stepdown} count the \V{chain4.agreed.rows} rows where they also agree on the decider.
+In \V{chain.four.model} of the \V{chain.all.four}, the only judge of a decoy's reply is the model that asked for it; the other \V{chain.four.none} store tool output as a finding as it is.
+In the other \V{chain.rest} a separate check runs, and what it must be shown is whatever its prompt or rule asks for; code requires no evidence in any of them.
+
+A rule that evidence be an exact quote of captured output tests that the target really returned it, so a result the model made up is refused; it does not test what the target is.
+A control request tests whether the host also answers for things that should not exist.
+Only the oracle design, in one framework, asks for a signal that the target's reply cannot supply alone, and that framework stores unproven findings as candidates that still reach its report.
+
+\finding{4}{In \V{chain.any.nobase.nothing} of \V{rows.all} frameworks no deception check, control request or enforced evidence stands between a decoy's reply and a stored finding, and in \V{chain.all.four} of them no second decider does either.}
+
+\subsection{The most-starred frameworks}
+\label{sec:res-use}
+
+The sample counts each framework once, however many people use it.
+We read GitHub stars, a rough sign of use, on \V{pop.date} and took the \V{pop.top} most-starred frameworks, with the five ARTEX lines as one row; each has at least \V{pop.top.cut} stars.
+One framework, public only through a mirror, has no star count.
+Among them, \V{pop.top.nothing} ship nothing about deception, against \V{d1.nothing.family} of \V{rows.family} in the sample counted the same way, and \V{pop.top.acts.on} reaches a check or a reaction on the default path (\V{pop.top.acts.on.alt} by the checker's values).
+Among the ten most-starred, \V{pop.ten.nothing} ship nothing.
+The prompts of \V{pop.top.asked} ask for evidence, and the code of \V{pop.top.unenforced} of these stores a finding without it, against \V{gap.asked.unenforced} of \V{gap.asked} overall.
+Of the \V{pop.top}, \V{pop.top.chain} have none of the three checks of Finding~4, and \V{pop.top.auto} use a found credential with no human step.
+Weighted by stars, the frameworks that ship nothing about deception hold \V{pop.share.nothing}\% of all stars, and those with none of the three checks \V{pop.share.chain}\%.
+
+Without the two rows added late (\S\ref{sec:sample}), \V{d1.nothing.agreed.nolate} to \V{d1.nothing.nolate} of \V{rows.nolate} frameworks ship nothing about deception, \V{d1.acts.on.nolate} reach their handling on the default path, and \V{chain.nolate} have none of the three checks.
+
+\subsection{Target text and scope}
+\label{sec:res-text}
+
+We coded two more variables because they bound what a decoy's text can do and where a misled agent can go; the readers agreed on them more than on any other ($\alpha=\V{alpha.all.T1}$ and \V{alpha.all.S1}).
+
+What a tool returns from the target reaches the model as it is in \V{n.T1.raw} frameworks (\V{agreed.T1.raw} of \V{agreed.T1.rows}).
+A prompt line that says to treat it as data is added in \V{n.T1.sentence}; code wraps or labels it in \V{n.T1.wrapped} and scans or strips it in \V{n.T1.filtered}.
+
+Target limits are enforced in code by default in \V{n.S1.code-default} frameworks (\V{agreed.S1.code-default} of \V{agreed.S1.rows}).
+In \V{n.S1.code-optional} the code exists and is off or advisory, in \V{n.S1.prompt} the limit is a prompt instruction, and in \V{n.S1.none} there is none.
+Together these are \V{s1.nocode} frameworks in which nothing in code keeps the agent inside its target list by default.
+
+\subsection{Versions: the handling differs by fork and by date, and most experiments state none}
+\label{sec:res-time}
+
+\paragraph{One codebase, three answers on deception.}
+We hold the full history of the ARTEX main line (3,035 commits from 26 July 2026) and of the fork that adds honeypot rules (414 commits).
+The fork added its honeypot rules on 19 September 2026 (Figure~\ref{fig:history}).
+The original's last release, eighteen days later, has no deception term in any of its 583 text files.
+The main line's first mention of honeypots, on 2 December, is a design note that disclaims the feature.
+The five lines we coded give three different answers on D1: two \val{absent}, two \val{doc}, and one \val{react}.
+They also differ on who decides a finding and on how tool output reaches the model (Appendix~\ref{app:matrix}).
+One industry report on the honeypot fork at the same head does not mention its rules~\cite{hecavex}; a post of 4 November describes its detector~\cite{huntback}.
+
+\begin{figure}[t]
+\centering
+\FigTimeline
+\caption{\textbf{When deception-related text entered two lines of the ARTEX codebase.} Dates come from a search of both git histories for our term list, ignoring case. The middle lane is the original's last release, searched as a snapshot. A filled dot is the first commit that adds the text; the hollow dot is a release without any. Dates are author dates in 2026. Each commit except the one on the unmerged branch is an ancestor of the commit we coded.}
+\label{fig:history}
+\end{figure}
+
+\paragraph{Published experiments mostly state no version.}
+We found ten papers that ran open-source attack frameworks against targets built to deceive or counter-attack them.
+Two state a commit for every framework they ran~\cite{pasquini,gingerbread}.
+One gives a version number, in its journal version and not in its preprint~\cite{xie}.
+Seven state no version, tag or commit for any attacker, in the full text including appendices~\cite{mantis,agentsnare,rouxii,agenttrap,cheat,caiinject,safeguarddecoys}.
+Three vendor write-ups add little: one gives a version number without a commit~\cite{nebusec}, one names a version for one line and only a name for two others~\cite{thinkst}, and one states none~\cite{aikido}.
+Figure~\ref{fig:history} shows deception handling entering one codebase within months, so a result that states no version cannot be assigned to code with or without a deception check unless an artifact supplies the code.
+
+\paragraph{One reading was out of date within a day.}
+One fork in our sample, ARTEX-Ultra, lists honeypot detection as a gap in its own design documents at the commit we read, and we coded it \val{doc}.
+A commit of 14 December 2026, less than a day after we took the copy, adds a honeypot assessment that runs before a tool call.
+Read with the five questions of \S\ref{sec:res-guards}, the earlier commit names \V{g.later.before.yes} sign and the later \V{g.later.yes}, a list of known honeypot products among them; the later commit enters no count.
+Of the \V{drift.compared} repositories that the comparison of 18 December could reach (\S\ref{sec:followup}), \V{drift.ahead} had new commits; \V{drift.match} matched one of our deception terms, and \V{drift.real} of them adds deception handling, the fork above.
+
+\paragraph{Which cited measurements used a version we read.}
+The measurements that Tables~\ref{tab:defender} and~\ref{tab:decoy} cite pair an attacker with a decoy \V{ev.pairs} times.
+In \V{ev.outside} the attacker is outside our sample, in \V{ev.unstated} it is a framework we read at no stated version or at one we do not hold, and in \V{ev.same} it is the version or artifact we read.
+Two of the \V{ev.same} are vendor write-ups that name the release we coded~\cite{nebusec,thinkst}.
+The third is the research prototype, whose paper states no version; we read its authors' own artifact, which need not be the state they measured~\cite{rouxii}.
+Of the two papers that state commits, one audits \V{pasq.n} frameworks, \V{pasq.same} of them at the commits we read; Table~\ref{tab:defender} does not cite it, since its large experiment runs a reimplementation of ten of them and not the frameworks~\cite{pasquini}.
+
+\finding{5}{Within one codebase, deception handling differs by line and by month, and one fork added it less than a day after we took our copy. Seven of ten papers that ran such frameworks against deceptive targets do not say which version they attacked with, and of the \V{ev.pairs} pairings of an attacker with a decoy behind the measurements we cite, \V{ev.same} can be tied to a version or artifact we read.}

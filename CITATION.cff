@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "What a Decoy Must Survive: Deception Handling and Finding Checks in Open-Source AI Attack Frameworks"
+type: dataset
+authors:
+  - family-names: Ghosh
+    given-names: Drishtant
+  - family-names: Ghosh
+    given-names: Bravish
+date-released: 2026-12-18
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: unpublished
+  title: "What a Decoy Must Survive: Deception Handling and Finding Checks in Open-Source AI Attack Frameworks"
+  authors:
+    - family-names: Ghosh
+      given-names: Drishtant
+    - family-names: Ghosh
+      given-names: Bravish
+  year: 2026

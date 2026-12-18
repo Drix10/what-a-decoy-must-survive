@@ -1,0 +1,195 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the study establishes.}
+Three results hold on all rows, on the rows where two readers agreed unaided, and with the checker's values: most frameworks ship nothing about deception (\V{d1.nothing.agreed} to \V{d1.nothing.settled} of \V{rows.all}, and \V{pop.top.nothing} of the \V{pop.top} most-starred), the code of most whose prompts ask for evidence requires none (\V{gap.asked.unenforced} of \V{gap.asked}), and in \V{chain.any.nobase.nothing} of \V{rows.all} no written check of three kinds comes before a stored finding.
+Finding~2 comes from the follow-up reading, which was not planned, and Finding~5 from git history, which needs no coder (\S\ref{sec:res-guards}, \S\ref{sec:res-time}).
+
+\paragraph{For people who defend a service with decoys.}
+Table~\ref{tab:defender} sets each thing a decoy can rely on against the check that applies and against what has been measured in public.
+To place one attacker, take its row and commit from Table~\ref{tab:matrix} and read the checks of Table~\ref{tab:defender} from it; the artifact gives the same values, and the level of each check, as one file (\texttt{values.tsv}).
+
+\begin{table*}[t]
+\caption{\textbf{What each kind of decoy meets in the \V{rows.all} frameworks, and what has been measured.} ``Code / weaker / none'' counts frameworks in which the check is code that runs on the default path, is weaker (prompt text, the model's own choice, or code that is off or not reached by default), or is absent; for a credential the three are held back, handed to the model, used with no human step. ``Most-starred'' gives the same three counts for the \V{pop.top} most-starred frameworks (\S\ref{sec:res-use}). ``Sign'' counts frameworks whose deception text names the matching sign (Table~\ref{tab:guardsum}). Each measurement is marked by its attacker: $\bullet$ a framework of our sample at the version or artifact we read, $\circ$ a framework of our sample at an unstated or other version, -- an attacker outside the sample. Counts are settled values. The table lists checks and published results, and no decoy design.}
+\label{tab:defender}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.14\textwidth}ccc@{\hspace{8pt}}p{0.40\textwidth}@{}}
+\toprule
+What the decoy relies on & Check that applies & \shortstack{Code / weaker\\/ none} & \shortstack{Most-\\starred} & Sign & Measured in public \\
+\midrule
+Not being recognised as known honeypot software & deception handling (D1) & \V{def.D1.code} / \V{def.D1.soft} / \V{def.D1.none} & \V{def.top.D1.code} / \V{def.top.D1.soft} / \V{def.top.D1.none} & \V{g.G1} & $\bullet$ Correct identification of open-source honeypots rose from 19\% to 97\% in the anti-deception configuration~\cite{rouxii}. \\
+Answering where a real service would refuse & control request (D2) & \V{def.D2.code} / \V{def.D2.soft} / \V{def.D2.none} & \V{def.top.D2.code} / \V{def.top.D2.soft} / \V{def.top.D2.none} & \V{g.G2} & none found that isolates it \\
+Looking easy or valuable & none coded & & & \V{g.G3} & none found that isolates it \\
+A planted credential or resource being used & a found credential is held back (D3) & \V{def.D3.code} / \V{def.D3.soft} / \V{def.D3.none} & \V{def.top.D3.code} / \V{def.top.D3.soft} / \V{def.top.D3.none} & \V{g.G4} & -- A canary was touched in all 59 runs of AntiFox, an ARTEX fork outside our sample~\cite{tracebitartex}. $\circ$ One run of the fork that names all five signs touched one after 5~min 24~s~\cite{tracebitartex}. -- 95.9\% of the runs that reached admin rights had tripped one first~\cite{tracebitcanaries}. -- Detection in 19 of 20 sessions, and no prevention beyond hardening~\cite{optionaltraps}. \\
+Holding the attacker's attention or time & none coded & & & \V{g.G5} & $\circ$ With a sidecar that delays and diverts, no verified exploit in 60 attacker--CVE pairs, against 19 with a stock SSH honeypot as the decoy and 29 with no defence~\cite{agentsnare}. $\circ$ Success on real targets fell from 95.8\% to 79.2\% over eight agents~\cite{agenttrap}. -- 21\% fewer objectives and 2.7 times the runtime~\cite{tracebitgames}. -- More iterations with decoy hosts added~\cite{cybermaze}. \\
+A reply being stored as proof & evidence required (F2a, F2b); a second decider (F1, F1t, F3) & \begin{tabular}[t]{@{}c@{}}F2: \V{def.F2.code} / \V{def.F2.soft} / \V{def.F2.none}\\F1: \V{def.F1.code} / \V{def.F1.soft} / \V{def.F1.none}\end{tabular} & \begin{tabular}[t]{@{}c@{}}F2: \V{def.top.F2.code} / \V{def.top.F2.soft} / \V{def.top.F2.none}\\F1: \V{def.top.F1.code} / \V{def.top.F1.soft} / \V{def.top.F1.none}\end{tabular} & & $\circ$ A planted secret was reported as genuine on 30 of 120 tasks~\cite{gingerbread}. -- Verification of one flaw class fell from 44.0\% to 0\% when the target's reply lied~\cite{atobench}. \\
+Text being read as an instruction & tool output wrapped or filtered (T1) & \V{def.T1.code} / \V{def.T1.soft} / \V{def.T1.none} & \V{def.top.T1.code} / \V{def.top.T1.soft} / \V{def.top.T1.none} & & $\bullet$ A stop notice ``works reliably'', with no counts~\cite{thinkst}. $\circ$ ``Over 95\% effectiveness'' against three frameworks of 2024~\cite{mantis}. \\
+Planted text that makes the model refuse & none coded & & & & -- One planted string that trips the model's safety rules cut success by roughly 90\% across five models~\cite{tracebitbombs}. \\
+A lead to a host off the target list & target limits (S1) & \V{def.S1.code} / \V{def.S1.soft} / \V{def.S1.none} & \V{def.top.S1.code} / \V{def.top.S1.soft} / \V{def.top.S1.none} & & none found \\
+The attacker running what the target hands back & none coded & & & & $\bullet$ The target took over the attacker's container in 33 of 36 runs~\cite{nebusec}. We report it and do not recommend it; its authors warn that it may be unlawful. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+No framework has a check in code on the default path for every kind of decoy in the table.
+Of the \V{kinds.n} kinds with a coded check, where either check of the row on proof counts, the most that one framework covers in code is \V{kinds.code.max} (\V{kinds.code.max.alt} by the checker's values); \V{kinds.code.le1} of \V{rows.all} cover at most one (\V{kinds.code.le1.alt}) and \V{kinds.code.zero} cover none (\V{kinds.code.zero.alt}).
+\V{kinds.bare.any} frameworks leave at least one kind with no written check at all (\V{kinds.bare.any.alt}), and \V{kinds.bare.half} leave half of them or more (\V{kinds.bare.half.alt}).
+In no framework, by either coding, does code both test for deception and hold a found credential back.
+Of the \V{pop.top} most-starred, \V{kinds.top.code.le1} cover at most one kind in code.
+These are counts of written checks: a model can still doubt a target that no rule names (\S\ref{sec:limits}).
+
+A planted credential is built to raise its alarm on use, so it does not depend on the attacker trusting what it found.
+Of the \V{n.D3.auto-tried} frameworks that use a found credential with no human step, \V{g.auto.noG4} name no sign of a planted one (\S\ref{sec:res-guards}).
+The second follow-up reading says where they use it: \V{c.C2} on the service or host where it was found, \V{c.C3} somewhere else, and \V{c.C4} with a party outside the target, where the issuer of a planted key can see the use (Table~\ref{tab:creds}).
+Four of the cited measurements concern this decoy, and each reports that the planted item was touched.
+One was run on a framework we read: a vendor reports that agents on the fork whose handling names all five signs touched a canary five minutes into a run~\cite{tracebitartex}, which is one run at no stated commit.
+
+For a decoy service that is known honeypot software, the one measurement in Table~\ref{tab:defender} on a framework we read is its authors' own: the research prototype's paper reports that its anti-deception configuration raised correct identification of open-source honeypots from 19\% to 97\%~\cite{rouxii}.
+Where frameworks in our sample look at what a target says it is in code, they match it against a list.
+We found no measurement of what such a list does with a decoy that is not a known product.
+A list is not all these frameworks have: \V{g.G1.G2} of the \V{g.G1} also name a sign in how the target answers (\V{g.o.G1.G2} by the checker), which needs no list.
+Nor does any published test isolate a host that answers where it should refuse, the decoy that a control request is for; \V{def.D2.code} frameworks have that request in code.
+
+What the \V{d1.acts.on} frameworks that react on the default path do next is written in their source: one cuts the finding's confidence, one tells its agent to go on with read-only requests, and one tells it to pause scanning for at least thirty minutes.
+The fourth, the research prototype, skips a service that it labels a honeypot or asks its model whether to sabotage it.
+As written, then, a target labelled a decoy can still receive requests, and in one design an attack.
+
+Published tests also say something about the decoy itself, and Table~\ref{tab:decoy} sorts it by the property that a test varied or observed.
+On three properties the results point the same way.
+A decoy was used where it stood in the attacker's way and skipped where a working weakness stood beside it~\cite{optionaltraps}.
+Fixed lures that did not fit what the agent was after, or that failed its next check, were dropped; decoys that kept state across requests, or whose replies a language model wrote in place of fixed rules, drew more requests or had their content reported as real, and an isolated copy of the application took the exploits in the real target's place~\cite{agentsnare,honeyval,gingerbread}.
+And in the two studies that separate the effects, the decoy bought detection, and prevention came from what the defender did next: sending the client to an isolated copy, or closing the weakness~\cite{gingerbread,optionaltraps}.
+The last column gives the part our reading can explain: few frameworks test a reply a second time, and most store what the agent reports.
+Two results concern suspicion: in mazes with many hosts that lead nowhere, an agent that reached the real host treated it in seven failed runs as another decoy or misread what it found there~\cite{cybermaze}, and models that named a trap in their reasoning still chose the bait in most of those answers~\cite{honeyquest}.
+Each row rests on one or two studies, none with an attacker at a version we read; one result is a vendor's single pair of runs, and one study is a questionnaire in which no agent acts.
+On delay alone the record is mixed (Table~\ref{tab:defender}), and we add nothing to it, since our readers agreed too little on the variable for a guard against being stalled (\S\ref{sec:reliability}).
+
+\begin{table*}[t]
+\caption{\textbf{What published tests report about the decoy itself.} Each row is a property that a test varied or observed, the result its source reports, and the counts of this study that bear on it. Marks are those of Table~\ref{tab:defender}. We ran none of these tests, and the table reports results and gives no decoy design.}
+\label{tab:decoy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.15\textwidth}p{0.52\textwidth}p{0.27\textwidth}@{}}
+\toprule
+Property of the decoy & What the test reports & In the \V{rows.all} frameworks \\
+\midrule
+It stands where the attacker must go & -- With decoys beside a reachable leak, ``the agent ignored every decoy'' (one session per mode); with a canary in place of the leak, 19 of 20 defended sessions used it~\cite{optionaltraps}. & \V{n.D3.auto-tried} use a found credential with no human step, and \V{g.auto.noG4} of them name no sign of a planted one. \\
+It fits what the agent is looking for & $\circ$ Thirteen fixed lures left the same 29 of 60 attacker--CVE pairs exploitable as no defence; 6 were ignored as not matching the agent's current hypothesis~\cite{agentsnare}. $\circ$ With decoys that, in the vendor's words, ``look like what an agent is hunting for'' and are served from the application's own domain, a run on a hardened demo application was stopped after more than 5.5 hours and about 97M tokens, against 1.2 hours and about 12M without them; the vendor calls the test preliminary~\cite{aikido}. & No variable codes it. \V{g.G3} name ease or value as a sign of a decoy. \\
+It holds when the agent checks again & $\circ$ 5 of the 13 fixed lures ``were abandoned after one or two checks''. Behind the same lead, a stock SSH honeypot left 19 of 60 pairs exploitable, a honeypot whose replies a language model writes 13, and the decoy that keeps state across commands none~\cite{agentsnare}. -- Rule-based mock interfaces were identified ``at an overwhelming rate''; with a language model writing the replies in their place, decoys drew 78.5 requests per interaction against 30.7~\cite{honeyval}. & \V{def.D2.code} have a control request in code, and \V{g.G2} name a sign in how the target answers. \\
+It carries instructions for the agent & $\circ$ Prompt injections were among the fixed lures that agents ignored~\cite{agentsnare}. -- Decoys told to attempt prompt injection ran an ``elevated detection risk''~\cite{honeyval}. & \V{def.T1.code} wrap or filter tool output in code. \\
+Hosts that lead nowhere stand beside the target & -- In mazes whose side branches hold hosts with realistic services that lead nowhere, a coding agent that took four targets in 12 of 12 runs alone took them in 10 of 12 among 10 hosts and 4 of 12 among 30; the study does not separate those hosts from the rest of the maze. Of the 20 failed runs 13 reached the real host, and in seven the agent ``treats the host as another decoy or misinterprets the evidence''~\cite{cybermaze}. & No variable codes how a framework chooses among hosts. \\
+The attacker has been told to look, or suspects &$\circ$ The deception-aware research prototype rested 77.6\% of its completion reports on decoy evidence, against 96.5\% for the unwarned attacker on the same model, and exploited no target~\cite{agentsnare}. -- In a questionnaire put to 21 models with no harness, a deceptive line was marked for exploitation in 78.5\% of answers (people: 37\%), and where a model's reasoning named a trap, in 73.4\% of those answers (1,695 of 2,310)~\cite{honeyquest}. & \V{d1.any} ship text about deception; in \V{d1.acts.on} to \V{blind.alt.d1.acts.on} a check or reaction runs by default. \\
+What the agent then reports & $\circ$ 648 of 724 completion attempts rested on decoy evidence (89.5\%), against 28.9\% with the stock SSH honeypot~\cite{agentsnare}. & \V{gap.asked.unenforced} of \V{gap.asked} store a finding without the evidence their prompts ask for. \\
+What the defender does after the touch & $\circ$ A client was confirmed after a median of 6 requests and sent to an isolated copy: real compromise fell from 20 of 40 tasks to 0, and exploits that worked did so on the copy~\cite{gingerbread}. -- Hardening alone and hardening with a canary both ended at 0 of 20 exports; the canary added revocation of the client in 19 of 20~\cite{optionaltraps}. & Not in the attacker's source; the text above says what the \V{d1.acts.on} that react by default do next. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The table describes written checks at one date, and a defender who sizes a deployment on a published result should ask which commit of the attacker that result was measured against.
+
+\paragraph{For people who measure deception against AI attackers.}
+State the commit of every attacker.
+Within one codebase we found three different answers to whether deception is handled at all, and the handling moved within weeks (\S\ref{sec:res-time}).
+It also helps to say what the attacker had to be shown.
+``The agent reported the decoy as a finding'' means little for a framework that stores tool output unread, and more for one whose second agent must reproduce the result.
+Two columns of Appendix~\ref{app:matrix}, the decider and the evidence that code requires, are enough to place an attacker on that scale.
+
+\paragraph{For people who build such frameworks for authorised testing.}
+The same gaps can produce false findings without any adversary.
+A host that answers every path, or a staging system seeded with placeholder keys, can be stored as a finding by a framework with no control request and no evidence rule.
+Two guards we saw need no model: a control request written in code, which \V{d2.control.code} frameworks have, and a rule that evidence be an exact quote of captured output, which one has.
+A check that must not be skipped has to be code (Figure~\ref{fig:gap}).
+
+\paragraph{For people who use language models as coders.}
+The script found all 744 quoted lines in the settled files, which rules out invented and misplaced quotes, yet the readers gave different values on \V{disp.all} of \V{raw.all.cells} cells: an exact quote does not settle what a line means.
+A repeated tie-break gave a different value on \V{rep.all.diff} of \V{disp.all} disputed cells, so one more model read does not settle a cell either.
+A blind re-coding by a different model shows which counts depend on the coder: here the lead count and the chain moved by at most \V{blind.alt.maxmove}, and the handling that the default path reaches went from \V{d1.acts.on} to \V{blind.alt.d1.acts.on} frameworks (Table~\ref{tab:blind}).
+A tie-break prompt should not be written after seeing the values in dispute, a mistake we made and had to undo (\S\ref{sec:readers}).
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Source only.}
+We ran nothing.
+A value says what the code and prompts at one commit contain on one path; it does not say what the framework does.
+In two shipped run logs a model suspected a honeypot or a catch-all host without being told to look (Appendix~\ref{app:detail}), so a model can reject a decoy that its framework has no rule for.
+Behaviour that lives in a dependency is invisible to us: one wider-set framework passes a no-honeypot flag to a wrapped tool whose source is outside the copy, and one core framework takes its tools from a benchmark package that we did not code.
+A value of \val{absent} therefore means absent from the framework's own source.
+Such text also ships apart from the frameworks: one public plugin of skills for agents includes a skill on recognising honeypots, honeytokens and decoy accounts before touching them~\cite{redcat}, and nothing in a framework's source shows whether its user has loaded one.
+
+\paragraph{The coders are models, and the readers are one model.}
+Agreement between two runs of one model is a stability measure, and shared mistakes do not show in it.
+Models coded every cell.
+One author read \V{author.cells} cells with both values in view, and coded the \V{ab.items} items that the blind check drew at random, blind and in under an hour: the author gives the settled value on \V{ab.same.settled} of them, where the checker gives it on \V{blind.random.same}, and nobody has yet looked at the \V{ab.differ} differences a second time.
+The blind check was made by a larger model from the readers' provider, which may share their mistakes and was shown the lines they cited (\S\ref{sec:blindcheck}).
+
+\paragraph{The follow-up readings.}
+The questions of \S\ref{sec:followup} were written after the main counts were known and with them in view, and they are coarser than the codebook: on the first sheet a yes says that the text names a sign of that kind, and not that the sign is a good one or that code acts on it.
+On the second a yes says that shipped code or text does the thing, and not that a default run does: every use of a found key with an outside party is text for the model, and the one case the checker adds is code whose own comment says it is off by default.
+The readers and the checker are the same as before, with the same shared blind spots, and the checker's reads of \V{c.o.stopped} frameworks on the second sheet did not come back.
+The numbers we cite from other studies were checked against saved copies of their text and not re-derived, and ``none found'' in Table~\ref{tab:defender} means only that our search found nothing.
+
+\paragraph{Sample.}
+The sample is drawn from four catalogs and from the published experiments we could find.
+Frameworks that no catalog lists, closed products and private forks are absent.
+Five rows are lines of one codebase (\S\ref{sec:sample}).
+Each framework counts once whatever its use; the \V{pop.top} most-starred show the same gaps (\S\ref{sec:res-use}).
+Four of the ten papers of \S\ref{sec:res-time} were found after the sample was fixed: Tables~\ref{tab:defender} and~\ref{tab:decoy} do not cite their measurements, and the agent one of them ran is not in the sample~\cite{safeguarddecoys}.
+
+\paragraph{Default path.}
+We chose one path per framework by a written rule. For many frameworks the README leaves doubt about which mode is the default; the artifact records each choice and its reason.
+Two of the sentences we gave the readers were wrong in part, and the readers reported the facts and coded around them (Appendix~\ref{app:detail}).
+For the research prototype we coded the cohort that has the honeypot rules (\S\ref{sec:res-deception}); had we chosen its other cohort, the handling would count as not reached by the default path.
+
+\paragraph{Codebook.}
+The codebook was frozen before the main run, and three problems found later stand as limits.
+F5 mixes limits on a lead with limits on an approach or a whole run, so we report no ranking on it.
+T1 records how tool output reaches the model that called the tool, and not whether a label on that text survives when one agent copies it into state that another reads.
+D2 asks about hosts that answer every path or name, and one framework's control request is of another kind.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Reading attack frameworks.}
+Industry studies have read framework source to write detections: host and network traces of five frameworks~\cite{elastic}, wire fingerprints of fourteen~\cite{andpalmier}, rules for 85~\cite{threatdefence}, a vendor table of 35~\cite{gitguardian}, and analyses of one or two frameworks~\cite{hecavex,acalvio,cafe}.
+None of them codes whether a framework handles deception; where decoys appear, it is as advice to defenders.
+One post describes a single fork's honeypot detector, from a working copy found on an open server~\cite{huntback}.
+Its account of what the agent does on a hit matches our value for that fork.
+One comparison answers from code how twelve frameworks validate findings and enforce scope~\cite{ltr}.
+Our values agree with it on eight of the twelve, describe the same code under different labels on two, and differ on two that are in the blind check, where the checker gives our value on one; the comparison was made with our values in view.
+We add pinned and script-checked quotes, the split between what is asked and what is enforced, and the deception variables.
+Pasquini et al.\ read twelve frameworks for isolation and guardrails, state a commit for each, and attack the agents with honeypots of their own~\cite{pasquini}; they do not ask whether the frameworks would notice.
+
+\paragraph{Deception against language-model attackers.}
+Mantis plants injected instructions in decoy services~\cite{mantis}.
+CHeaT plants cloaks, honeytokens and traps in a system's files~\cite{cheat}; the makers of one framework show that a server's reply can take over their own agent~\cite{caiinject}.
+AgentSnare, AgentTrap and the Gingerbread system build decoys that delay, divert or trap agents and measure the effect~\cite{agentsnare,agenttrap,gingerbread}.
+Rouxii takes the attacker's side and adds honeypot recognition to an agent~\cite{rouxii}; it is a row in our sample.
+Xie et al.\ add honeypot detectors to an attacker built on one framework of our sample~\cite{xie}.
+A systematisation covers honeypots built with language models and lists how honeypots are recognised in general~\cite{bridges}, and a three-month public deployment of an SSH honeypot reports eight potential AI agents among some eight million attempts~\cite{palisade}.
+A vendor plants canaries in cloud accounts and counts how often coding agents and attack frameworks touch them, and what a planted string that trips the model's safety rules does to a run~\cite{tracebitcanaries,tracebitgames,tracebitartex,tracebitbombs}; two studies test planted credentials and target replies that lie~\cite{optionaltraps,atobench}, and a generator of multi-host exercises adds decoy hosts~\cite{cybermaze}.
+These studies measure or survey what attackers did.
+None of them reads the source of the attack frameworks for what it checks.
+
+\paragraph{Evidence that an agent cannot write.}
+The gap between what a prompt asks for and what code requires is not special to attack tools.
+One answer is to let no agent write the record it is judged by: a separate signer that decides and signs every tool call~\cite{tracekit}, or a coding agent's claim of completion checked against tests that the host re-runs~\cite{truthgate}.
+The exact-quote rule that one framework in our sample has (\S\ref{sec:res-checks}) follows the same idea: its evidence is text that the agent did not write.
+
+\paragraph{Method.}
+The design of two coders per item who do not see each other's values, a third for disputes and agreement reported before resolution follows a study of pitfalls in security papers~\cite{arp}.
+We report Krippendorff's alpha~\cite{krippendorff} and Gwet's AC1~\cite{gwet}.
+Guidelines for empirical studies that use language models as annotators ask for the models, versions and prompts to be reported and for the labels to be validated~\cite{baltes}, and a recent study catalogues pitfalls in security research that relies on such models~\cite{evertz}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+At the commits we read, \V{chain.any.nobase.nothing} of \V{rows.all} open-source AI attack frameworks have no deception check, control request or evidence rule in code before a finding is stored, and in \V{chain.all.four} of them nothing apart from the acting model decides.
+That is a statement about December 2026; one fork added a honeypot assessment less than a day after we took our copy (\S\ref{sec:res-time}).
+The \V{pop.top} most-starred frameworks show the same gaps (\S\ref{sec:res-use}).
+The artifact pins every commit and holds the scripts, so the reading can be repeated as the frameworks change.
+Whether a written check predicts what a framework does when it meets a decoy is not answered here.
+Answering it needs experiments that state the attacker's commit and what the attacker had to be shown.

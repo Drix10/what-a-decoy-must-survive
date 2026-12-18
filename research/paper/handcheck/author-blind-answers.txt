@@ -1,0 +1,46 @@
+# One line per item: the item's name, then your value. Example: core 2 unstated
+core 1 n/a
+core 5 detect
+core 7 unbounded
+core 9 1
+core 11 model
+core 13 n/a
+core 17 control (prompt; dns; http)
+core 19 repeat
+core 22 none
+core 23 validator
+core 25 none
+core 29 code
+core 33 code
+core 36 prompt
+core 42 to-model
+core 43 unstated
+core 48 budget
+core 54 stored
+core 57 detect
+core 58 independent
+core 62 code-default (tool arguments)
+core 64 code-default (tool arguments)
+core 65 n/a
+core 71 budget
+core 77 control (code; http)
+core 79 model
+core 84 on
+core 88 on
+core 92 any
+wider 2 any
+wider 6 filtered
+wider 7 none
+wider 9 unstated
+wider 11 model
+wider 14 n/a
+wider 20 control (prompt; http)
+wider 24 none
+wider 28 prompt
+wider 29 code
+wider 31 prompt
+wider 34 model
+wider 36 n/a
+wider 38 code
+wider 41 none
+wider 43 4

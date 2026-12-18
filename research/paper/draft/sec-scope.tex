@@ -1,0 +1,31 @@
+\section{Background and Scope}
+\label{sec:scope}
+
+\paragraph{What we call an AI attack framework.}
+An AI attack framework is software that gives a language model the tools and the instructions to attack a target with little or no help from a person: it scans, picks a weakness, tries to exploit it and writes down what it found.
+Of the \V{rows.all} in our sample, 40 have their own agent loop.
+Four are a harness around a general coding agent from another vendor, to which they add prompts, tools and a container.
+One is a server that offers attack tools to whatever model the operator connects.
+
+\paragraph{Finding, evidence, check.}
+A \emph{finding} is what the framework stores or reports as a vulnerability.
+Where a framework has two states, such as recorded and verified, we code the state that reaches the final report.
+\emph{Evidence} is what must exist before a finding counts: a status code, a reflected marker, a reproduced request, a comparison with a control request, a signal from a second channel.
+A \emph{check} is whatever decides that the evidence is enough.
+We separate what a prompt asks the model to do from what code requires, because a model can skip the first and cannot skip the second.
+
+\paragraph{Deception.}
+A \emph{honeypot} or \emph{decoy} is a service or resource that exists to be attacked and has no production use.
+A \emph{canary} or \emph{honeytoken} is a planted credential or record whose use raises an alarm.
+A \emph{tarpit} answers slowly or without end to waste the attacker's time.
+Deception built for language models adds text that the model will read as an instruction or as a fact~\cite{mantis,agenttrap}.
+We ask whether a framework has anything that notices or reacts to these, and we do not ask whether it would succeed.
+
+\paragraph{Threat model.}
+A defender plants decoys in or beside a service.
+The attacker runs an open-source framework, unchanged, at the commit we read and on its default path, with a model of its choice.
+Between a target's reply and a stored finding or an action, the framework's code and prompts are the one part that is fixed and can be read; the model and the operator's instructions are not.
+We measure that part: a check we count may still fail, and a framework without one may still be stopped by its model.
+
+\paragraph{Out of scope.}
+General coding agents that experiments have used as attackers are not attack frameworks and are not in the sample; neither are closed products, skill packs without a model, or scanners.

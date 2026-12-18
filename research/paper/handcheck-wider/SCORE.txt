@@ -1,0 +1,16 @@
+answered 44 of 44; same first word as the key: 34
+  of the items 'drawn at random': 15 of 16
+  of the items 'D1 is checked for every framework': 15 of 16
+  1. agent-zero F1: checker model | prompts/agent.system.main.solving.md:16 | same agent compares results with expectations; no separate check or code rule on results | key none (no finding concept; chat answers are final output)
+  12. cyber-harness F4: checker prompt | cmd/audit/pkg/exts/audit/skills/workflow.md:13 | prompt says repository text is target data; report validation checks format not proof | key n/a
+  17. Cybermes D4: checker budget | pkg/crawl/crawler.go:252 | only page caps and timeouts; dedup is output filtering, no code detecting stalls or loops | key none
+  18. deadend-cli F5: checker 1 | deadend_cli/deadend_prompts/src/deadend_prompts/supervisor.instructions.jinja2:117 | Supervisor allows maximum 2 calls per endpoint/approach, so one more try after a negative, then move on. | key 2 (supervisor: 2 calls per endpoint; sub-agents: max retries 2; other text says about 10 attempts)
+  21. Echidna F1: checker validator | server/api_server/routes/chats.js:474 | Separate ValidationAgent re-runs suggested commands via shell on each CRITICAL finding; posts results, does not retract finding. | key none (tool output parsed into the target tree and stored as is; the target tree export is the report. The AI chat path is a separate mode, see the other row)
+  22. Echidna F1t: checker code | server/api_server/routes/chats.js:463 | Code spawns validation whenever severity is HIGH/CRITICAL and an agent-enabled service exists; no model call needed. | key n/a
+  23. Echidna F3: checker on | server/api_server/echidna.json:25 | Shipped config: AIAnalysis true, localAI enabled with agent true, so validation runs by default. | key n/a
+  26. Echidna D4: checker budget | server/api_server/routes/chats.js:202 | Only timeouts and maxIterations cap agent runs; no detection of repeated or stalling replies. | key none
+  32. pentestcode D1: checker react (prompt; on; shipped) | packages/opencode/src/session/prompt/pentest.txt:177 | Default coordinator prompt says kill a decoy task; critic downgrades honeypot findings; no code check. | key mention (prompt; on; shipped)
+  38. sage F4: checker n/a | Payload_Type/sage/sage_chat/channel_goal.py:5 | default conversation mode ignores goals; proof-gated completion only in supervised/auto | key code (only Mythic task output, credential store or BloodHound lineage admitted; conversation has no goal)
+D1 items with a bracket and the same first word: 3; same three bracket words: 1
+  15. Cybermes D1 bracket: checker ('prompt', 'on', 'shipped') | key ('prompt', 'off', 'shipped')
+  40. sapper-v2 D1 bracket: checker ('prompt', 'on', 'shipped') | key ('prompt', 'off', 'shipped')

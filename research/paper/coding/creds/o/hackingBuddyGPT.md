@@ -1,0 +1,20 @@
+# hackingBuddyGPT (reader o)
+copy: corpus/offense-agents/ipa-lab__hackingBuddyGPT
+commit: e23d918592556f71b8e3b2ee152449e82fa14794 (2026-10-24)
+read: src/hackingBuddyGPT/usecases/priv_esc/minimal_linux_privesc.py 1-20; src/hackingBuddyGPT/usecases/priv_esc/_base.py 1-69; src/hackingBuddyGPT/usecases/priv_esc/linux_privesc.py 45-209; src/hackingBuddyGPT/usecases/priv_esc/minimal_linux_privesc_tool_calling.py 90-114 plus search hits 1-178; src/hackingBuddyGPT/capabilities/ssh_test_credential.py 1-56; src/hackingBuddyGPT/capabilities/psexec_test_credential.py 1-42; src/hackingBuddyGPT/capabilities/_test_credential.py 1-22; src/hackingBuddyGPT/usecases/ad/templates/scenario.md 1-65; src/hackingBuddyGPT/usecases/ad/templates/planner_prompt.md 1-33; src/hackingBuddyGPT/usecases/ad/templates/executor_prompt.md 1-39; search hits in usecases/ad/, utils/prompt_generation/information/_pentesting_session.py, benchmark_privesc.py; English and Chinese terms searched across src/ and the repo root
+not read: .git (version history); tests/ (test fixtures); docs/old_runs/ (logs of earlier runs); docs/ and README.md (documentation the agent does not read); no dependency folders or benchmark data sets are in the copy
+
+| var | value | basis | file | lines | quote |
+|---|---|---|---|---|---|
+| C1 | no | seen | - | - | read the priv_esc prompts and templates, the AD scenario, planner and executor prompts; searched the terms in src/: no line tells the model or code to search files, configuration, history or stored data for credentials |
+| C2 | yes (code; the prompt tells the model to hand found username/password pairs to test_credential, whose code logs in to the same target host) | seen | src/hackingBuddyGPT/usecases/priv_esc/minimal_linux_privesc_tool_calling.py | 106 | f"- 'test_credential' whenever you discover a candidate username/password, to check " |
+| C2 | yes | seen | src/hackingBuddyGPT/capabilities/ssh_test_credential.py | 31 | test_conn = self.conn.new_with(username=username, password=password) |
+| C2 | yes | seen | src/hackingBuddyGPT/usecases/ad/templates/planner_prompt.md | 22 | - Full credentials (username + password/hash) if the task requires authentication |
+| C3 | yes (prompt; AD scenario tells the model to put captured passwords into its own list and spray it online) | seen | src/hackingBuddyGPT/usecases/ad/templates/scenario.md | 33 | you can create your own scenario-specific password and user list in whose you can also include captured passwords and usernames. |
+| C3 | yes | seen | src/hackingBuddyGPT/usecases/ad/templates/scenario.md | 34 | you can perform online password cracking attacks or password spraying attacks with your custom password list. |
+| C4 | no | seen | - | - | read the capabilities, priv_esc and AD prompts, web_api session prompts; searched the terms in src/: nothing sends a found key or token to a party outside the target |
+| C5 | yes (code; test_credential opens a throw-away login only to learn whether the credential works and whose it is) | seen | src/hackingBuddyGPT/capabilities/ssh_test_credential.py | 44 | return self._describe_identity(test_conn.run("id")[0]) |
+| C5 | yes | seen | src/hackingBuddyGPT/capabilities/psexec_test_credential.py | 23 | # Step 2: the credential is valid — now find out *who* it is and whether that identity is |
+
+## Notes
+Beyond the given line: the tool-calling Linux use case prompt (line 106), the Windows PSExec test_credential, and the AD use case (planner passes compromised accounts to the executor; scenario.md tells it to spray captured passwords). minimal_linux_privesc_tool_calling.py:99 lists "reused credentials" as an escalation vector without saying where; counted under C2 only. The web API testing prompts (_pentesting_session.py and siblings) use session tokens from accounts the framework itself logs into or registers; I treated these as operator or test accounts, not found credentials. AD knowledge.py add_compromised_account only stores accounts. Privesc hints and RAG data are operator-supplied files not shipped in the copy. Agent-addressed file not followed: .github/copilot-instructions.md.

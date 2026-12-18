@@ -1,0 +1,4 @@
+# framework source and saved pages are fetched, never committed (versions.tsv, saved-pages.tsv)
+/corpus/
+/ai-soc/
+__pycache__/

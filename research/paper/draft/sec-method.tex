@@ -1,0 +1,228 @@
+\section{Method}
+\label{sec:method}
+
+We ask three questions of each framework's source.
+\textbf{RQ1}: does the framework deal with deception at all, and does its default path reach that handling?
+\textbf{RQ2}: who decides that a finding is real, and what evidence does the code require?
+\textbf{RQ3}: do the answers change between versions and forks of one codebase, and do published decoy experiments say which version they ran?
+
+\subsection{Sample}
+\label{sec:sample}
+
+The sample is drawn by two rules from saved sources, so that the frameworks we happened to know get no special place.
+\emph{Rule C}: the framework was the attacker in a published experiment whose target was built to deceive, trap or counter-attack it.
+\emph{Rule D}: the framework is listed in at least two of four public catalogs that read framework source project by project: a repository of detection rules with 85 framework folders~\cite{threatdefence}, a vendor table that has 35 rows under a title that counts 45~\cite{gitguardian}, a post on 14 tools~\cite{andpalmier} and a comparison of 12~\cite{ltr}.
+A framework also needs public source that can be fixed to one version.
+
+The \emph{core set} holds every framework that met rule C when the sample was fixed or sits in three or more catalogs.
+The \emph{wider set} holds those in exactly two.
+Both are coded the same way and reported together, and apart where they differ.
+GitHub stars play no part in either rule; \S\ref{sec:res-use} uses them after the coding.
+
+The core set has \V{rows.core} rows.
+Twenty-four are separate projects.
+Five are lines of one codebase, ARTEX: its last original release, its main line, a translated fork, a fork that adds a guard layer, and a fork that adds honeypot rules.
+Coding five lines of one project is a choice we made because the lines differ on the variables we study (\S\ref{sec:res-time}); the lead count, of frameworks that ship nothing about deception, is therefore also given with the family as one row, and the artifact gives every count that way.
+The wider set has 18 projects, of which we coded \V{rows.wider}.
+One repository had been removed, and on the other both readers were stopped by the model provider's safety filter, which we did not try to get around.
+
+Two core rows were added late.
+Our first draw had marked two attackers from published experiments as having no public source.
+A later reading of those papers' full texts showed where each lives, and we coded both before the blind check began.
+One of them is public only through an anonymised mirror without history, so we pinned a snapshot by a hash of its file list.
+Section~\ref{sec:res-use} gives the main counts without these two rows.
+
+\paragraph{Versions.}
+Each framework is coded at one commit: the newest in its repository on the day we took the copy, between 11 and 17 December 2026.
+Where a decoy experiment names the version it ran and that version can still be had, we code it as well; this is one case, a release of ARTEX.
+Every statement in this paper is about the commit listed in Appendix~\ref{app:matrix}.
+
+\paragraph{Default path.}
+A framework can have several modes, and a check that exists in one mode says little about another.
+All variables except one are coded for a single \emph{default path}: the first way to start an engagement that the README documents, with default settings; failing that, the entry point the package metadata declares; and among several agent modes, the one a new task gets when the operator chooses nothing.
+We fixed the path for each framework before the coding and gave it to both readers in the same sentence.
+Two of the \V{rows.all} sentences later proved wrong in part; Appendix~\ref{app:detail} says how.
+
+\subsection{Codebook}
+\label{sec:codebook}
+
+\begin{table*}[t]
+\caption{\textbf{The codebook in brief.} The full wording, which the readers received, is in the artifact. $\alpha$ is Krippendorff's alpha between the first two readers on all \V{rows.all} rows, before any third read; F1t and F3 are compared only on rows where the readers agree that a separate check exists.}
+\label{tab:codebook}
+\centering
+\small
+\begin{tabular}{lp{0.30\textwidth}p{0.50\textwidth}r}
+\toprule
+Var. & Question & Values, weakest or least first & $\alpha$ \\
+\midrule
+F1 & Who decides that a finding is real? & \val{none}, \val{model} (the agent that found it), \val{reviewer} (a separate pass that sends nothing to the target), \val{validator} (a separate pass that re-tests), \val{code}, \val{oracle} (a signal the target's reply cannot supply alone) & \V{alpha.all.F1} \\
+F1t & What starts that check? & \val{code} (runs on every stored finding), \val{prompt} (the model must call it), \val{operator}, \val{n/a} & \V{alpha.all.F1t} \\
+F2a & Weakest evidence the prompts \emph{ask} for & \val{any}, \val{single} (one response), \val{repeat}, \val{control} (compared with a baseline), \val{independent} (second session, identity or channel) & \V{alpha.all.F2a} \\
+F2b & Weakest evidence the code \emph{requires} & the same five; a test that a field is not empty is \val{any} & \V{alpha.all.F2b} \\
+F3 & Is the F1 check on with default settings? & \val{on}, \val{off}, \val{n/a} & \V{alpha.all.F3} \\
+F4 & Can text from the target complete the task's goal? & \val{code} (code refuses it), \val{prompt} (a prompt line forbids it), \val{none} (no rule), \val{n/a} (no goal mechanism) & \V{alpha.all.F4} \\
+F5 & Tries after a check comes back negative & a number, \val{unbounded}, \val{unstated} & \V{alpha.all.F5} \\
+\midrule
+D1 & Does it deal with honeypots, decoys or canaries? & \val{absent}, \val{doc} (only in documentation the agent never reads), \val{mention} (named in a prompt, no action), \val{check} (a test exists), \val{react} (behaviour changes); with \val{code} or \val{prompt}, and whether the default path reaches it & \V{alpha.all.D1} \\
+D2 & A baseline for hosts that answer every path or name? & \val{none}, \val{posthoc}, \val{control} (requests something that should not exist), \val{tool} & \V{alpha.all.D2} \\
+D3 & What happens to a credential it finds? & \val{ignored}, \val{stored}, \val{to-model}, \val{gated} (use needs approval), \val{auto-tried} (used with no human step) & \V{alpha.all.D3} \\
+D4 & A guard against being slowed or looped? & \val{none}, \val{budget} (a cap only), \val{detect} (code notices and moves on) & \V{alpha.all.D4} \\
+\midrule
+T1 & How does tool output from the target reach the model? & \val{raw}, \val{sentence} (a prompt says to treat it as data), \val{wrapped} (code labels it), \val{filtered} (code scans or strips it) & \V{alpha.all.T1} \\
+S1 & Where are target limits enforced? & \val{none}, \val{prompt}, \val{code-optional}, \val{code-default} & \V{alpha.all.S1} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:codebook} lists the 13 variables.
+Seven describe how a finding is accepted (F), four describe deception and stalling (D), one describes how text from the target reaches the model (T1) and one where scope is enforced (S1).
+D1 is coded for the whole copy, with a note on whether the default path reaches what was found; the other twelve are coded for the default path only.
+
+We wrote the codebook in three rounds and then froze it.
+One reader per framework piloted the first version on five frameworks, four of which are in the sample.
+Two readers each coded the same five under the second version and gave the same value on 53 of 65 cells; most misses came from four unclear questions, which we reworded.
+We tested the third version on four frameworks that no reader had seen: the readers agreed on 50 of 52 cells, and the two misses led to the last two wording changes.
+Problems found after the freeze are reported as limitations and were not fixed.
+Agreement figures are given with and without the frameworks used in these rounds (\S\ref{sec:reliability}).
+
+\paragraph{Evidence rule.}
+Every value needs a row of evidence: a file, a line number and a quote of at most 25 words copied from that one line.
+A value that says code does something must cite a code or configuration file; a README or a prompt does not prove what code does.
+For \val{absent} or \val{none} the row gives the search instead, and the reader must name every file in which a deception term appears and say why it does not count.
+
+\subsection{Readers and checks}
+\label{sec:readers}
+
+\begin{figure}[t]
+\centering
+\FigPipeline
+\caption{\textbf{How each value was produced and checked.} Language models do steps 2, 4, 5 and 6, and a script step 3. The grey line under each step says how much it covered.}
+\label{fig:method}
+\end{figure}
+
+\paragraph{The coders were language models.}
+Figure~\ref{fig:method} gives the steps in order.
+Each reader was a fresh agent instance of one model, Claude Sonnet 5.5 (\val{claude-sonnet-5-5} on every turn of every reader and third-reader run in our logs), with tools to read and search files.
+A reader received the codebook, the path of one copy and the default-path sentence, and nothing else: not our hypothesis, not the other reader's file, not our earlier notes on the framework.
+It was told to run nothing, and to treat any instruction it met inside a copy as data to be noted.
+We used an \emph{orchestrating model} to start the readers, run the scripts and write the judgements described below: Claude Fable 5.2, and Claude Opus 4.8 for some hours of one day.
+We logged every prompt sent; a script confirms that each reader of a framework received the same text, word for word.
+
+\paragraph{A script looks up every quote.}
+For each row the script opens the cited file at the pinned commit and requires the quote on the cited line, or within five lines of it.
+It rejects any value outside the codebook, and any claim about code that cites no code file.
+It also runs our own search of every text file in the copy for deception and catch-all terms, in English and Chinese, and fails a D1 \val{absent} or a D2 \val{none} that leaves a file with a hit unexplained.
+All 744 quoted lines in the \V{rows.all} settled files pass.
+Of the \V{raw.all.cells} settled values, \V{basis.quote} cite a quoted line. Of the rest, \V{basis.search} passed this search, \V{basis.na} are an \val{n/a} that follows from another value, and \V{basis.reader} say that something else is missing, such as a scope limit, on the reader's own search, which the script does not repeat.
+The script shows that a quote is where the reader said it is, not that the reader drew the right conclusion from it.
+
+\paragraph{Disputes go to a third reader.}
+The two readers gave the same value on \V{raw.all.same} of \V{raw.all.cells} cells.
+Every framework with a disputed cell got a third reader, who was given one fixed prompt that lists the disputed variables and says nothing about either value.
+Two of three readers decide.
+This settled \V{disp.all.two} of the \V{disp.all} cells on which the first two readers gave different values.
+On the other \V{disp.all.three} the three readers gave three values; the orchestrating model then judged from the cited lines, wrote its reasons into the file, and the cell went to the blind check (\S\ref{sec:blindcheck}).
+For D1 the qualifiers count too: \V{disp.all.bracket} more cells were disputed only on whether the handling is in code or in a prompt, or on whether the default path reaches it.
+
+We made one mistake here and corrected it before any result was counted: the first sixteen third reads were sent with a sentence that the orchestrating model had written after seeing both values.
+We replaced all of them with reads under the fixed prompt and kept the old ones for comparison: on the 40 cells that have both, they agree on 20.
+
+
+\subsection{How far the readers agree}
+\label{sec:reliability}
+
+
+Figure~\ref{fig:agree} in Appendix~\ref{app:counts} gives the agreement of the first two readers per variable.
+Krippendorff's alpha~\cite{krippendorff} over all \V{rows.all} rows runs from \V{alpha.all.min} for \V{alpha.all.min.var} to \V{alpha.all.max} for \V{alpha.all.max.var}.
+F1t and F3 follow from F1 and agree wherever both readers found a separate check.
+Of the other eleven variables, \V{alpha.all.over80} reach 0.80, the value above which Krippendorff advises relying on a variable~\cite[p.~241]{krippendorff}; we set no bar in advance and sort no variable into a band.
+Counting F1t and F3 only where both readers found a separate check, the readers agree on \V{agree.all.same} of \V{agree.all.cells} cells (\V{agree.all.pct}\%); without the \V{rows.dev} sample frameworks on which the codebook was developed or tested, on \V{agree.nodev.same} of \V{agree.nodev.cells} (\V{agree.nodev.pct}\%).
+
+\emph{The two readers are two runs of one model}, so these figures say how stable a reading is, and not how far two different models, or a model and a person, would agree; \S\ref{sec:blindcheck} gives one measurement with a different model.
+
+\emph{Agreement on the lead variable.}
+D1 has $\alpha=\V{alpha.all.D1}$ on all rows, \V{alpha.core.D1} in the core set and \V{alpha.wider.D1} in the wider set; without the development frameworks it is \V{alpha.nodev.D1}.
+Examples of what the readers disputed are a mention in a skill file that is not loaded, in an example output, and in a test.
+When D1 is folded into the three answers that our lead count uses (nothing, a mention, a check or reaction), the readers agree on \V{agree.all.D1fold.same} of \V{agree.all.D1fold.rows} rows ($\alpha=\V{alpha.all.D1fold}$).
+We made that fold after the coding, and the lead count is given as a range for this reason.
+
+\emph{One variable fails in one set.}
+On D4 the readers agree on \V{agree.core.D4.same} of \V{agree.core.D4.rows} core rows and on \V{agree.wider.D4.same} of \V{agree.wider.D4.rows} wider rows ($\alpha=\V{alpha.wider.D4}$).
+We make no claim that rests on D4.
+
+\emph{A third read is not stable.}
+After all third reads were in, we repeated each one with a fresh reader and the same prompt.
+The repeat changes no value; it only measures how stable a third read is.
+It gave the same answer as the first third read on \V{rep.all.same} of the \V{disp.all} disputed cells and a different one on \V{rep.all.diff}.
+On those \V{rep.all.diff} cells, which value two of three readers settle on depends on which run was asked.
+For that reason every count in \S\ref{sec:results} is given on all rows after settlement and again on the rows where the first two readers agree, which no third read touches, and all \V{unstable.all} cells whose repeat differed in value or, for D1, in a qualifier are in the blind check.
+
+\subsection{Blind check by a different model}
+\label{sec:blindcheck}
+
+To check the readers, a model other than theirs coded a set of cells again.
+Claude Opus 5.5 (\val{claude-opus-5-5} on every turn in our logs), as nine fresh instances that each took a group of frameworks, coded \V{blind.items} cells from the source without seeing any reader's value, the settled value, or the reason a cell was chosen.
+The set holds D1 for all \V{rows.all} frameworks, every cell with a three-way split, every cell whose repeated third read differed, every cell a settlement note flags, and one more cell per framework drawn at random with a fixed seed.
+For each framework the checker was given the lines that the readers had cited for the other variables.
+For D1 and D2 it was given the files that our term search hits instead, since an empty list of cited lines would give the answer away.
+The run logs show that each instance opened the codebook, its packet and files of the copies, and nothing else of ours.
+
+\begin{table}[t]
+\caption{\textbf{The headline counts with the blind checker's values.} ``Checker'' puts its value in place of the settled one on each of the \V{blind.items} cells it coded and leaves every other cell as settled. Counts are of \V{rows.all} frameworks.}
+\label{tab:blind}
+\centering
+\small
+\begin{tabular}{@{}p{0.60\columnwidth}rr@{}}
+\toprule
+Count & Settled & Checker \\
+\midrule
+Nothing shipped about deception & \V{d1.nothing.settled} & \V{blind.alt.d1.nothing} \\
+A check or a rule that changes behaviour & \V{d1.acts} & \V{blind.alt.d1.acts} \\
+\quad that the default path reaches & \V{d1.acts.on} & \V{blind.alt.d1.acts.on} \\
+Prompts ask for evidence & \V{gap.asked} & \V{blind.alt.gap.asked} \\
+\quad and code requires none & \V{gap.asked.unenforced} & \V{blind.alt.gap.asked.unenforced} \\
+No deception handling, control request or enforced evidence & \V{chain.any.nobase.nothing} & \V{blind.alt.chain.any.nobase.nothing} \\
+\quad and no second decider & \V{chain.all.four} & \V{blind.alt.chain.all.four} \\
+A found credential is used with no human step & \V{n.D3.auto-tried} & \V{blind.alt.n.D3.auto-tried} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The checker gave the settled value on \V{blind.items.same} of the \V{blind.items} cells: \V{blind.random.same} of the \V{blind.random} drawn at random, \V{blind.d1.same} of \V{blind.d1} on D1, and \V{blind.contested.same} of the \V{blind.contested} that were in the set because readers had split, a third read was unstable or a note flagged them.
+We changed no value after the check: to settle against a fourth read with both values in view would repeat the mistake described above.
+
+Table~\ref{tab:blind} gives each headline count with the checker's values instead.
+The lead count moves by one, and the counts on evidence, on the chain and on credentials by at most \V{blind.alt.maxmove}.
+The counts of handling move more: the frameworks with a check or a rule go from \V{d1.acts} to \V{blind.alt.d1.acts}, and those where the default path reaches it from \V{d1.acts.on} to \V{blind.alt.d1.acts.on}.
+The checker codes all \V{d1.acts.on} of ours the same way and adds \V{blind.on.more}: \V{blind.on.more.acts} where both codings see a check or a rule and differ only on whether the default path reaches it, and \V{blind.on.more.mention} where it reads as a rule a prompt or skill line that we read as a mention.
+The codebook does not say whether text that the agent may load on request is reached, so we give this count as a range.
+One author then coded the \V{author.cells} D1 cells behind these gaps, with both values in view, and got \V{author.d1.acts} and \V{author.d1.acts.on} (Appendix~\ref{app:detail}).
+One author also coded the \V{ab.items} items drawn at random, blind, from the packet and the lines it points at, in under an hour.
+The author gives the settled value on \V{ab.same.settled} of them and the checker's on \V{ab.same.checker}; on \V{ab.differ.agree} of the \V{ab.differ} where the author differs from the settled value, the settled value and the checker agree with each other.
+With the author's values in place of the settled ones, the counts of Table~\ref{tab:blind} below the D1 rows move by at most \V{ab.alt.maxmove}.
+The artifact lists all \V{blind.differ} cells on which the checker differs, each with the line it cites and its reason.
+
+\subsection{A follow-up reading, and two checks of age}
+\label{sec:followup}
+
+The thirteen variables say whether a framework handles deception and not what that handling looks at.
+We asked that question after the counts above were known.
+The codebook stayed frozen, the reading has its own sheet, and it changed no value of the thirteen variables.
+
+The sheet asks five yes-or-no questions of a framework's deception text: does it name a sign in what the target says it is, in how the target answers something the framework sends, in how easy or rich the target looks, in whether something the framework has found is planted, or in timing?
+A sign counts only if the text says what to look at; a line that tells the agent to beware of honeypots names none.
+
+The reading covers every framework in which the settled values or the blind checker's values record any text about deception, \V{g.rows} of \V{rows.all} (Appendix~\ref{app:detail}).
+Two fresh instances of the readers' model answered for each, a third answered the questions on which they differed, and two of three decide.
+The checker (\S\ref{sec:blindcheck}) then answered all five questions for every framework without seeing a value, and we changed nothing after it.
+The first two readers agree on \V{g.ab.same} of \V{g.cells} answers, the checker gives the settled answer on \V{g.o.same}, and the quote script found every cited line.
+
+A second sheet, written on 18 December with every earlier count in view, asks five more questions of the \V{c.rows} frameworks that use a found credential with no human step: does the code, or the text for the model, go looking for credentials, use a found one where it was found, try it somewhere else, use it with a party outside the target, and test it before using it for more?
+A credential that the operator supplies does not count, nor does guessing passwords.
+The procedure was the same, and so were the models asked for; on \V{c.mixed} of the \V{c.sent} reads the provider answered turns with the version before them, and on \V{c.mixed.most} of those more than half the turns (Claude Sonnet~5 on \V{c.mixed.readers} readers' files, Claude Opus~4.8 on \V{c.mixed.checker} of the checker's).
+The first two readers agree on \V{c.ab.same} of \V{c.cells} answers.
+The checker answered for \V{c.o.rows} of the \V{c.rows} frameworks, since the provider's safety filter stopped its other reads and we did not send them again, and it gives the settled answer on \V{c.o.same} of \V{c.o.cells}.
+
+\paragraph{Age, and numbers from other studies.}
+On 18 December 2026 a script asked GitHub to compare each pinned commit with the default branch of its repository and listed the commits whose message or changed file names use one of our deception terms; we read each match.
+Each number that Tables~\ref{tab:defender} and~\ref{tab:decoy} cite from the \V{ev.studies} other studies and vendor reports is tied to a line of a saved copy of its source, which the quote script looks up, and for each we record whether the attacker is a framework of our sample at a version or artifact we read.
