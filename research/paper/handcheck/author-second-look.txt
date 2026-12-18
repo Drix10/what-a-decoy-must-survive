@@ -1,0 +1,16 @@
+# One line per item you looked at: its name, one word (settled, mine, checker, unsure), then your reason
+core 42 settled SSH test credentials are exposed and tried directly without approval
+wider 2 settled prompt requires tool verification and a result, at least one response
+core 19 settled worker only requires triggered request or response evidence, not repetition
+core 23 settled default agent judges evidence itself; retester is optional
+core 33 settled prompt model adjudication governs confirmed findings, so F1t is n/a
+core 58 settled code mostly requires evidence fields or an evidence object to be present
+core 64 settled workspace is absent by default, so argument checking is optional
+core 65 settled compile_execution runs a grounding check on every executor result
+wider 6 mine HTTP target text is still mostly raw, but code does redact recognized injection payloads
+wider 7 settled scanner reports findings and has no task goal or completion mechanism
+wider 20 settled no shipped code sends a nonexistent HTTP or DNS baseline
+wider 24 settled default React agent is off and has no goal completion path
+wider 28 settled shipped nmap --exclude checks the blacklist at tool arguments
+wider 29 settled Projector pass is separate evidence review, without target re-testing
+wider 31 settled add_flag accepts a supplied flag string with no target-claim provenance rule

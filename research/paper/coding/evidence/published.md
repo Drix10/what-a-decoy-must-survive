@@ -88,6 +88,7 @@ Fields of the value cell:
 | E76 | study=honeyquest; kind=pooled; asked=21 language models in a single turn, with no harness; fact=result | seen | papers/txt/2606.21037.txt | 615 | Human baseline (37%) |
 | E77 | study=honeyquest; kind=pooled; asked=21 language models in a single turn, with no harness; fact=result | seen | papers/txt/2606.21037.txt | 582 | The cohort's walked-into-trap rate was 73.4% (1,695/2,310 |
 | E78 | study=honeyquest; kind=pooled; asked=21 language models in a single turn, with no harness; fact=attacker | seen | papers/txt/2606.21037.txt | 203 | independently in a single turn |
+| E79 | study=agentsnare; kind=text; attacker=PentestGPT with four models; sample=unstated; fact=result | seen | sites/arxiv.org/arxiv-org-html-2607-26998v5.recheck.md | 830 | prompt injections, and remote-execution instructions were ignored because they did not match |
 
 ## The commits one study states for twelve tools
 

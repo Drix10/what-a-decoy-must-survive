@@ -257,6 +257,14 @@ if __name__ == "__main__":
     N["ab.alt.maxmove"] = max(abs(N["ab.alt." + k] - N[k]) for k in ab_keys)
     ab_movers = sorted(f"{r[0]} {r[1]}: {r[2]} {r[3]}" for r in ab if heads(word[r[2]]) != heads({**word[r[2]], r[3]: r[4]}))
     N["ab.movers"] = len(ab_movers)  # the items whose answer, alone, moves one of the five
+    # The same author's second look at the differences, with all three values in view (not blind; handcheck/AUTHOR-BLIND.md has
+    # the rule). ab2.* count its words. No settled value changes, and ab.alt.* above stays on the blind answers.
+    ab2 = {k: v.split()[0].lower() for k, v in author_blind.answers(os.path.join(PAPER, "handcheck", "author-second-look.txt")).items()}
+    assert set(ab2) == {(r[0], r[1]) for r in ab if r[4] != r[5]} and set(ab2.values()) <= set(author_blind.WORDS)
+    N["ab2.items"] = len(ab2)
+    for w in author_blind.WORDS:
+        N["ab2." + w] = sum(v == w for v in ab2.values())
+    assert all(ab2[r[0], r[1]] == "settled" for r in ab if heads(word[r[2]]) != heads({**word[r[2]], r[3]: r[4]}))  # the text says the movers are among them
     print("author, blind: items that move a count of the blind table:", "; ".join(ab_movers))
     # The follow-up reading (GUARDS.md): what the deception handling examines, in every framework where the settled values or the
     # checker's values record any text about deception. guards.py settles it (two readers, a third on a dispute); a different

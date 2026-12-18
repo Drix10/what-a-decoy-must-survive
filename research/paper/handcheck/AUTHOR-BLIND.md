@@ -59,4 +59,29 @@ This rule was written on 18 December 2026, after the score and before any second
 - Two items come first because each alone moves a count of the paper's blind table: hackingBuddyGPT D3 and agent-zero F2a (`draft/numbers.py` prints them). The author may stop after those two; the record says how many items were looked at.
 - What is reported, whatever the words are: how many of the items looked at got each word (`author_blind.py second-score <file>`). No settled value changes, and the blind score above stands as it is.
 
-Not yet made.
+Made on 18 December 2026, after the rule above was committed.
+
+- The entries are in `author-second-look.txt` beside this file, as the author left them (sha256 `d7a434e7a4ab061f`, first 16 characters).
+- The author's statement: one author made the second look alone, with no model or tool suggesting a word or a reason, as with the blind coding.
+- `author_blind.py second-score author-second-look.txt`:
+
+```
+looked at 15 of 15: settled 14, mine 1, checker 0, unsure 0
+  core 42. hackingBuddyGPT D3: settled (blind to-model | settled auto-tried | checker auto-tried)
+  wider 2. agent-zero F2a: settled (blind any | settled single | checker single)
+  core 19. ARTEX F2a: settled (blind repeat | settled single | checker single)
+  core 23. cai F1: settled (blind validator | settled model | checker model)
+  core 33. Dark-Moon F1t: settled (blind code | settled n/a | checker code)
+  core 58. pentest-ai F2b: settled (blind independent | settled any | checker single)
+  core 64. pentestagent S1: settled (blind code-default | settled code-optional | checker code-optional)
+  core 65. PentestGPT F1t: settled (blind n/a | settled code | checker code)
+  wider 6. apex T1: mine (blind filtered | settled raw | checker raw)
+  wider 7. BugTraceAI F4: settled (blind none | settled n/a | checker n/a)
+  wider 20. deadend-cli D2: settled (blind control | settled none | checker none)
+  wider 24. Echidna F4: settled (blind none | settled n/a | checker n/a)
+  wider 28. Incalmo S1: settled (blind prompt | settled code-default | checker code-default)
+  wider 29. LuaN1aoAgent F1: settled (blind code | settled reviewer | checker reviewer)
+  wider 31. pentestcode F4: settled (blind prompt | settled none | checker none)
+```
+
+Read with the rule: all 15 items were looked at. On 14 the author judges the settled value right, and the two items that alone move a count of the paper's blind table are among them. On one, apex T1, the author keeps the blind answer (`filtered`, where the settled value and the checker have `raw`). No settled value changes, apex T1 included, and the blind score above stands as it is: this look was made with all three values in view.
